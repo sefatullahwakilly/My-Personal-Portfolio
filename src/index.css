@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@layer components {
+    .nav-link {
+        @apply text-lg font-bold font-serif cursor-pointer
+        rounded-lg px-2 py-1 transition-all duration-300
+        hover:bg-gray-200;
+    }
+
+    .mobile-link {
+        @apply text-lg font-semibold cursor-pointer
+        hover:text-gray-500 transition-colors;
+    }
+
+    .dropdown-link {
+        @apply cursor-pointer hover:text-gray-500 transition-colors;
+    }
+}
