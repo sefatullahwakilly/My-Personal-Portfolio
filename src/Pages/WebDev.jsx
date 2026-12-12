@@ -126,8 +126,8 @@ export default function WebDev() {
           </div>
           <div className=" items-center content-center">
             <img
-              src="/images/wevDevHero.png"
-              className="rounded-xl  shadow-2xl"
+              src="/images/firtsdesingning.png"
+              className="rounded-xl hover:shadow"
               alt="asdfsd"
             />
           </div>

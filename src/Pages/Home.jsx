@@ -10,7 +10,6 @@ import {
   FaPhone,
   FaLocationArrow,
   FaRegCopyright,
-  FaLinkedin,
   FaLinkedinIn,
 } from "react-icons/fa";
 import { SiTailwindcss, SiGit, SiVite, SiGithub, SiFigma, SiNpm , SiGmail, SiV, SiVectorworks, SiWhatsapp, SiLinkerd, SiFacebook, SiTiktok, SiYoutube} from "react-icons/si";
@@ -19,7 +18,7 @@ import Boxes from "../Component/Boxes.jsx";
 import HeroImageSlider from "../Component/HeroImageSlider.jsx";
 import AnimatedRole from "../Component/AnimatedRole.jsx";
 import LanguagesBoxes from '../Component/LanguagesBoxes.jsx'
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {Link} from 'react-router-dom'
 import ContactModal from "../Component/ContactModal.jsx";
 export default function Home() {

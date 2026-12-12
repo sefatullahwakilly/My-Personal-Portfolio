@@ -41,7 +41,7 @@ export default function About() {
           <ResponsiveNavbar />
 
           {/* About Hero Section */}
-          <section className="bg-cyan-50 shadow-xl">
+          <section className="">
             <div className="py-5 min-h-[360px] border-cyan-100 border-b-2 w-full grid md:grid-cols-2 gap-10 px-8 md:px-32">
               <div>
                 <button className="px-5 py-3 rounded-2xl font-bold border-cyan-300 border bg-cyan-200/50 my-4 shadow-2xl">
