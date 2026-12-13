@@ -11,16 +11,16 @@ import {
   SiGithub,
   SiGmail,
   SiTiktok,
-  SiYoutube,
+  SiYoutube
 } from "react-icons/si";
 import { NavLink, Outlet } from "react-router-dom";
 import Links from "../Component/Links";
 import ResponsiveNavbar from "../Component/ResponsiveNavbar";
-export default function Portfolio() {
 
-  return (
+export default function Portfolio() {
+  return(
     <>
-        <ResponsiveNavbar/>
+      <ResponsiveNavbar/>
       <main className=" w-full">
         <section>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 h-auto md:h-[400px] p-5 mx-auto px-10 md:px-30">
@@ -32,23 +32,28 @@ export default function Portfolio() {
                     Projects
                 </h1>
                 <p>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    suscipit. Provident eos ipsum, explicabo vitae optio voluptatem.
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    suscipit. Provident eos ipsum, explicabo vitae optio voluptatem.
+                    Explore my collection of web development and software projects,
+                    where I turn ideas into practical, user-friendly digital experiences.
+                    Each project reflects my passion for clean code, modern design,
+                    and building responsive applications with the latest web technologies.
                 </p>
             </div>
                 <div className="flex flex-col md:flex-row gap-4 bg-linear-to-bl place-content-center place-items-center">
                     <img
-                    src="/images/rightSideDesign.png"
-                    className="w-[250px] h-[250px] md:w-[350px] md:h-[350px]"
+                    src="/images/ProjectPageHeroImage.png"
+                    className="w-full] rounded-2xl"
                     />
                 </div>
             </div>
         </section>
+        <div className="mt-15">
+          <Links/>
+          <div>
+            <Outlet/>
+          </div>
+
+        </div>
       </main>
-        <Links />
-        <Outlet/>
       {/* Footer */}
 
       <footer className="relative isolate overflow-hidden bg-[#080F1E] text-slate-200 px-8 md:px-16 lg:px-32 pt-18 pb-6">

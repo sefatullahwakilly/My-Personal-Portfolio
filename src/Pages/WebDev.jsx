@@ -521,7 +521,8 @@ export default function WebDev() {
             Great websites are built with attention to detail, thoughtful
             development, and meaningful collaboration.
           </p>
-          <ul className="mx-auto flex-col flex border-l-2 p-4 border-cyan-400/30  pl-0 md:pl-7 space-y-10">
+          <ul className=" mx-auto flex-col flex border-l-2 p-4 border-cyan-400/30  pl-0 md:pl-7 space-y-10">
+
             <div>
               <p
                 className="inline-block bg-cyan-300 border-cyan-500 size-2.5 shadow-2xl  rounded-full

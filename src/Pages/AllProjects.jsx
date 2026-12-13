@@ -1,3 +1,5 @@
+
+
 export default function AllProjects(){
     console.log("all rendered");
     return(
@@ -81,6 +83,9 @@ export default function AllProjects(){
                             </div>
                         </div>
                     </div>
+                </div>
+                <div className="mt-40">
+
                 </div>
             </section>
     )

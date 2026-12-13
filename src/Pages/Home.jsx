@@ -84,12 +84,21 @@ export default function Home() {
                 </div>
             </section>
             {/* balkh University  */}
-            <section  className="">
-                <div className="my-4 md:my-16 h-auto mx-14 md:mx-30 p-4 md:p-8 bg-cyan-50 rounded-3xl hover:scale-105 duration-500">
+            <section  className="relative">
+                <div className="w-[100px] h-[100px] rounded-full bg-yellow-500 hidden xl:flex absolute top-0 left-44
+                blur-2xl">
+
+                </div>
+                <div className="my-4 md:my-16 h-auto mx-14 md:mx-30 p-4 md:p-8 bg-cyan-900
+                text-white rounded-3xl hover:scale-105 duration-500 shadow-2xl">
                     <p className="text-xl md:text-3xl lg:text-4xl text-center font-bold font-serif
                     ">Balkh University</p>
                     <h2 className="text-lg md:text-2xl lg:text-3xl text-center font-serif
                     "> Computer Science - Software Engineering Student</h2>
+                </div>
+                <div className="w-[100px] h-[100px] rounded-full bg-yellow-500 hidden xl:flex absolute top-0 right-44
+                blur-2xl">
+
                 </div>
             </section>
             {/* languages and tools  */}
@@ -328,8 +337,8 @@ export default function Home() {
                     </div>
                 </div>
                 {/* reviews  */}
-                <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div className="bg-cyan-50/40 shadow-2xs border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
+                <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="bg-transparent shadow-2xl border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
                         <div className="flex gap-5 ">
                             <img src="images/present.jpg" className="w-12 h-12 rounded-full" alt="" />
                             <div>
@@ -355,7 +364,7 @@ export default function Home() {
                                 iure autem!
                         </p>
                     </div>
-                    <div className="bg-cyan-50/40 shadow-2xs border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
+                    <div className="bg-transparent shadow-2xl border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
                         <div className="flex gap-5 ">
                             <img src="images/mobileAppDesign.png" className="w-12 h-12 rounded-full" alt="" />
                             <div>
@@ -382,7 +391,7 @@ export default function Home() {
                                 iure autem!
                         </p>
                     </div>
-                    <div className="bg-cyan-50/40 shadow-2xs border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
+                    <div className="bg-transparent shadow-2xl border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
                         <div className="flex gap-5 ">
                             <img src="images/allTefl.jpg" className="w-12 h-12 rounded-full" alt="" />
                             <div>
@@ -409,7 +418,7 @@ export default function Home() {
                                 iure autem!
                         </p>
                     </div>
-                    <div className="bg-cyan-50/40 shadow-2xs border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
+                    <div className="bg-transparent shadow-2xl border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
                         <div className="flex gap-5 ">
                             <img src="images/123.jpg" className="w-12 h-12 rounded-full" alt="" />
                             <div>

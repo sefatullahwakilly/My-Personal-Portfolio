@@ -36,6 +36,7 @@ import ContactModal from "../Component/ContactModal";
 import ResponsiveNavbar from "../Component/ResponsiveNavbar";
 import { GenIcon } from "react-icons/lib";
 export default function WebDesign() {
+
   return (
     <>
       <section>

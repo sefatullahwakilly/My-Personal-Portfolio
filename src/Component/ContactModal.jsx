@@ -159,10 +159,10 @@ const ContactModal = () => {
           setStatus("");
           setIsOpen(true);
         }}
-        className={`inline-flex items-center h-11 w-48 gap-2 rounded-xl
+        className={`inline-flex items-center h-11 w-48 content-center gap-2 rounded-xl
         ${navbarColor} px-7 py-1 font-semibold text-white
         hover:bg-cyan-600 hover:shadow-lg hover:shadow-cyan-500/20
-        transition-all duration-300`}
+        transition-all duration-300 text-nowrap`}
       >
         Contact Me
         <Send size={17} />
