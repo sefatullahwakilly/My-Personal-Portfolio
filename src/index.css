@@ -16,3 +16,23 @@
         @apply cursor-pointer hover:text-gray-500 transition-colors;
     }
 }
+
+@theme {
+  --animate-fade-in: fade-in 1s ease-in-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+
+
+

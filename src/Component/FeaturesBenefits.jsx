@@ -30,11 +30,11 @@ export default function FeaturesBenefits(){
         </div>
 
         {/* Feature Cards */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-9 md:grid-cols-2 lg:grid-cols-3">
 
           {/* 01 - Responsive Design */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-100">
+          <div className="group rounded-xl rounded-tr-full shadow-2xl hover:-translate-y-5 bg-white p-6 transition-all duration-300 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-400">
               <MonitorSmartphone size={24} strokeWidth={1.8} />
             </div>
 
@@ -54,8 +54,8 @@ export default function FeaturesBenefits(){
           </div>
 
           {/* 02 - Modern UI/UX */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-100">
+          <div className="group rounded-xl rounded-tr-full shadow-2xl hover:-translate-y-5 bg-white p-6 transition-all duration-300 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-400">
               <Palette size={24} strokeWidth={1.8} />
             </div>
 
@@ -75,8 +75,8 @@ export default function FeaturesBenefits(){
           </div>
 
           {/* 03 - Fast Performance */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-100">
+          <div className="group rounded-xl rounded-tr-full shadow-2xl hover:-translate-y-5  bg-white p-6 transition-all duration-300 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-400">
               <Zap size={24} strokeWidth={1.8} />
             </div>
 
@@ -96,8 +96,8 @@ export default function FeaturesBenefits(){
           </div>
 
           {/* 04 - Cross-Browser Compatibility */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-100">
+          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 shadow-2xl hover:-translate-y-5 rounded-tr-full hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-400">
               <Globe size={24} strokeWidth={1.8} />
             </div>
 
@@ -117,8 +117,8 @@ export default function FeaturesBenefits(){
           </div>
 
           {/* 05 - Interactive Elements */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-100">
+          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 shadow-2xl hover:-translate-y-5 rounded-tr-full hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-400">
               <MousePointerClick size={24} strokeWidth={1.8} />
             </div>
 
@@ -138,8 +138,8 @@ export default function FeaturesBenefits(){
           </div>
 
           {/* 06 - Maintainable Code */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-100">
+          <div className="group rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 shadow-2xl hover:-translate-y-5 rounded-tr-full hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-900/5 md:p-7">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-teal-700 transition-colors duration-300 group-hover:bg-cyan-400">
               <Code2 size={24} strokeWidth={1.8} />
             </div>
 

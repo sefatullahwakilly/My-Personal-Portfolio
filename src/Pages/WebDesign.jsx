@@ -9,21 +9,26 @@ import {
   LayoutTemplate,
   Lightbulb,
   Monitor,
-
   Palette,
   PanelsTopLeft,
   PenTool,
   RefreshCw,
   Search,
+  Send,
   Smartphone,
   Sparkles,
   View,
   Wind,
   Workflow,
 } from "lucide-react";
-import { FaLinkedinIn, FaLocationArrow, FaPhone, FaReact, FaRegCopyright } from "react-icons/fa";
 import {
-    SiFacebook,
+  FaLinkedinIn,
+  FaLocationArrow,
+  FaPhone,
+  FaRegCopyright,
+} from "react-icons/fa";
+import {
+  SiFacebook,
   SiGit,
   SiGithub,
   SiGmail,
@@ -32,11 +37,9 @@ import {
   SiYoutube,
 } from "react-icons/si";
 import { Link } from "react-router-dom";
-import ContactModal from "../Component/ContactModal";
 import ResponsiveNavbar from "../Component/ResponsiveNavbar";
-import { GenIcon } from "react-icons/lib";
+import ContactPage from "./ContactPage";
 export default function WebDesign() {
-
   return (
     <>
       <section>
@@ -70,13 +73,12 @@ export default function WebDesign() {
                 <span className="text-cyan-500">Brand Stand Out.</span>
               </h1>
               <p className="font-semibold font-sans text-md md:text-lg">
-                I create modern, user-friendly, and visually appealing designs that transform ideas into
-                 meaningful digital experiences.
-
+                I create modern, user-friendly, and visually appealing designs
+                that transform ideas into meaningful digital experiences.
               </p>
               <div className="flex gap-5 my-8">
                 <button className="flex gap-2 items-center bg-cyan-200 px-2 md:px-5 py-0 md:py-2 rounded-full text-black font-light md:font-bold">
-                  <View  className="size-3.5 md:size-6"/>
+                  <View className="size-3.5 md:size-6" />
                   View My Work
                 </button>
                 <button className="flex items-center gap-4 border border-cyan-300 px-5 py-2 rounded-full text-black font-light md:font-bold">
@@ -87,8 +89,10 @@ export default function WebDesign() {
               {/* boxes  */}
               <div className="mt-3 md:mt-12">
                 <div className="flex gap-2 hover:bg-cyan-300 duration-500 bg-cyan-100 px-8 py-2 rounded-full place-content-center w-[300px] md:w-[400px]">
-                  <GemIcon  className="text-cyan-500 font-light md:font-bold" />
-                    <h1 className="text-md md:text-lg font-bold font-sans">Modern Design with Figma</h1>
+                  <GemIcon className="text-cyan-500 font-light md:font-bold" />
+                  <h1 className="text-md md:text-lg font-bold font-sans">
+                    Modern Design with Figma
+                  </h1>
                 </div>
               </div>
             </div>
@@ -143,7 +147,8 @@ export default function WebDesign() {
             Design Services
           </h1>
           <p className="max-w-2xl mx-auto text-center text-lg font-sans text-gray-500 leading-relaxed">
-            From creative concepts to polished interfaces, I create modern, intuitive, and visually engaging digital experiences
+            From creative concepts to polished interfaces, I create modern,
+            intuitive, and visually engaging digital experiences
           </p>
           <ul className="mx-auto flex-col flex border-l-2 p-4 border-cyan-400/30  pl-0 md:pl-7 space-y-10">
             <div>
@@ -158,10 +163,14 @@ export default function WebDesign() {
                 <p className="text-lg md:text-xl font-bold font-sans">
                   UI Design
                 </p>
-                <PanelsTopLeft size={30} className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"/>
+                <PanelsTopLeft
+                  size={30}
+                  className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"
+                />
                 <p className="font-sans font-semibold">
                   {" "}
-                  From creative concepts to polished interfaces, I design modern, intuitive, and visually engaging digital experiences
+                  From creative concepts to polished interfaces, I design
+                  modern, intuitive, and visually engaging digital experiences
                 </p>
               </li>
             </div>
@@ -178,10 +187,14 @@ export default function WebDesign() {
                 <p className="text-lg md:text-xl font-bold font-sans">
                   UX Design
                 </p>
-                <Workflow size={30} className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"/>
+                <Workflow
+                  size={30}
+                  className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"
+                />
                 <p className="font-sans font-semibold">
                   {" "}
-                  	Designing intuitive user experiences that help users navigate websites smoothly and accomplish their goals effortlessly.
+                  Designing intuitive user experiences that help users navigate
+                  websites smoothly and accomplish their goals effortlessly.
                 </p>
               </li>
             </div>
@@ -198,10 +211,14 @@ export default function WebDesign() {
                 <p className="text-lg md:text-xl font-bold font-sans">
                   Website Design
                 </p>
-                <Monitor size={30} className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"/>
+                <Monitor
+                  size={30}
+                  className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"
+                />
                 <p className="font-sans font-semibold">
                   {" "}
-                  	Designing professional, engaging, and well-structured websites that represent brands and connect with their audiences.
+                  Designing professional, engaging, and well-structured websites
+                  that represent brands and connect with their audiences.
                 </p>
               </li>
             </div>
@@ -217,10 +234,14 @@ export default function WebDesign() {
                 <p className="text-lg md:text-xl font-bold font-sans">
                   Landing Page Design{" "}
                 </p>
-                <LayoutTemplate size={30} className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"/>
+                <LayoutTemplate
+                  size={30}
+                  className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"
+                />
                 <p className="font-sans font-semibold">
                   {" "}
-                  Creating focused and compelling landing pages that communicate clear messages and encourage visitors to take action.
+                  Creating focused and compelling landing pages that communicate
+                  clear messages and encourage visitors to take action.
                 </p>
               </li>
             </div>
@@ -236,9 +257,14 @@ export default function WebDesign() {
                 <p className="text-lg md:text-xl font-bold font-sans">
                   Responsive Design
                 </p>
-                <Smartphone size={30} className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"/>
+                <Smartphone
+                  size={30}
+                  className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"
+                />
                 <p className="font-sans font-semibold">
-                  	Building adaptable layouts that provide a consistent and seamless experience across desktops, tablets, and mobile devices.
+                  Building adaptable layouts that provide a consistent and
+                  seamless experience across desktops, tablets, and mobile
+                  devices.
                 </p>
               </li>
             </div>
@@ -254,27 +280,27 @@ export default function WebDesign() {
                 <p className="text-lg md:text-xl font-bold font-sans">
                   Website Redesign
                 </p>
-                <	RefreshCw size={30} className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"/>
+                <RefreshCw
+                  size={30}
+                  className="text-cyan-300 absolute opacity-0 md:opacity-100 -top-3 -right-3  place-content-end"
+                />
                 <span className="font-sans font-semibold">
-                  Improving existing website layouts, visual appearance, and usability to create a more modern and effective experience.
+                  Improving existing website layouts, visual appearance, and
+                  usability to create a more modern and effective experience.
                 </span>
               </li>
             </div>
           </ul>
         </div>
       </section>
-       {/* Design Process  */}
+      {/* Design Process  */}
       <section className="relative overflow-hidden bg-white px-5 py-24 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
-
           {/* Section Heading */}
           <div className="mb-16 text-center">
-
             <div className="inline-flex items-center gap-3 rounded-full border border-cyan-200 bg-cyan-50 px-6 py-3 mb-7">
               <Sparkles size={24} className="text-cyan-500" />
-              <span className="font-semibold text-cyan-700">
-                My Workflow
-              </span>
+              <span className="font-semibold text-cyan-700">My Workflow</span>
             </div>
 
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900">
@@ -290,15 +316,12 @@ export default function WebDesign() {
               process to transform concepts into meaningful and user-friendly
               digital experiences.
             </p>
-
           </div>
 
           {/* Design Process Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-x-5 gap-y-20 pt-10">
-
             {/* Step 01 */}
             <div className="relative group">
-
               <div className="absolute left-1/2 -translate-x-1/2 -top-16 z-10">
                 <div className="size-32 rounded-full border-2 border-cyan-300 bg-white p-3 shadow-xl">
                   <div className="size-full rounded-full duration-500 bg-cyan-50 group-hover:bg-cyan-300 flex items-center justify-center">
@@ -322,12 +345,10 @@ export default function WebDesign() {
                 size={32}
                 className="hidden xl:block absolute top-[-4px] -right-[26px] text-cyan-500"
               />
-
             </div>
 
             {/* Step 02 */}
             <div className="relative group">
-
               <div className="absolute left-1/2 -translate-x-1/2 -top-16 z-10">
                 <div className="size-32 rounded-full border-2 border-cyan-300 bg-white p-3 shadow-xl">
                   <div className="size-full rounded-full bg-cyan-50 group-hover:bg-cyan-300 duration-500 flex items-center justify-center">
@@ -344,7 +365,8 @@ export default function WebDesign() {
                   Research & Planning
                 </h3>
                 <p className="font-sans text-slate-600 leading-relaxed">
-                  I explore ideas, study competitors, and plan the best approach.
+                  I explore ideas, study competitors, and plan the best
+                  approach.
                 </p>
               </li>
               <ArrowRight
@@ -355,7 +377,6 @@ export default function WebDesign() {
 
             {/* Step 03 */}
             <div className="relative group">
-
               <div className="absolute left-1/2 -translate-x-1/2 -top-16 z-10">
                 <div className="size-32 rounded-full border-2 border-cyan-300 bg-white p-3 shadow-xl">
                   <div className="size-full rounded-full bg-cyan-50 group-hover:bg-cyan-300 duration-500 flex items-center justify-center">
@@ -383,7 +404,6 @@ export default function WebDesign() {
 
             {/* Step 04 */}
             <div className="relative group">
-
               <div className="absolute left-1/2 -translate-x-1/2 -top-16 z-10">
                 <div className="size-32 rounded-full border-2 border-cyan-300 bg-white p-3 shadow-xl">
                   <div className="size-full rounded-full bg-cyan-50 group-hover:bg-cyan-300 duration-500 flex items-center justify-center">
@@ -411,7 +431,6 @@ export default function WebDesign() {
 
             {/* Step 05 */}
             <div className="relative group">
-
               <div className="absolute left-1/2 -translate-x-1/2 -top-16 z-10">
                 <div className="size-32 rounded-full border-2 border-cyan-300 bg-white p-3 shadow-xl">
                   <div className="size-full rounded-full bg-cyan-50 group-hover:bg-cyan-300 duration-500 flex items-center justify-center">
@@ -428,172 +447,140 @@ export default function WebDesign() {
                   Review & Refinement
                 </h3>
                 <p className="font-sans text-slate-600 leading-relaxed">
-                  I test, gather feedback, and refine the design for the best result.
+                  I test, gather feedback, and refine the design for the best
+                  result.
                 </p>
               </li>
             </div>
-
           </div>
-
         </div>
       </section>
-       <section className="relative overflow-hidden bg-white px-5 py-24 sm:px-8 lg:px-12">
+      <section className="relative overflow-hidden bg-white px-5 py-24 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            {/* Left Side */}
+            <div className="relative">
+              <div className="inline-flex items-center gap-3 rounded-full border border-cyan-200 bg-cyan-50 px-6 py-3 mb-8">
+                <Sparkles size={22} className="text-cyan-500" />
+                <span className="font-semibold text-cyan-700">My Toolkit</span>
+              </div>
 
-      <div className="mx-auto max-w-7xl">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                Tools &<span className="block text-cyan-500">Technologies</span>
+                <span className="block">I Work With.</span>
+              </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+              <p className="max-w-lg mt-8 text-base md:text-lg leading-relaxed text-slate-600">
+                The right tools help turn creative ideas into meaningful digital
+                experiences. Here are some of the technologies I use throughout
+                my design and development workflow.
+              </p>
 
-          {/* Left Side */}
-          <div className="relative">
-
-            <div className="inline-flex items-center gap-3 rounded-full border border-cyan-200 bg-cyan-50 px-6 py-3 mb-8">
-              <Sparkles size={22} className="text-cyan-500" />
-              <span className="font-semibold text-cyan-700">
-                My Toolkit
-              </span>
+              <div className="mt-10 flex items-center gap-4">
+                <div className="h-1 w-16 rounded-full bg-cyan-500"></div>
+                <span className="text-sm font-semibold text-slate-500">
+                  Design & Development
+                </span>
+              </div>
             </div>
 
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
-              Tools &
-              <span className="block text-cyan-500">
-                Technologies
-              </span>
-              <span className="block">I Work With.</span>
-            </h2>
+            {/* Right Side - Technology List */}
+            <div className="relative">
+              {/* Figma */}
+              <div className="group flex items-center gap-5 py-7 border-b border-cyan-200/70 hover:pl-3 duration-300">
+                <span className="text-sm font-bold text-cyan-500 w-8">01</span>
 
-            <p className="max-w-lg mt-8 text-base md:text-lg leading-relaxed text-slate-600">
-              The right tools help turn creative ideas into meaningful
-              digital experiences. Here are some of the technologies
-              I use throughout my design and development workflow.
-            </p>
+                <div className="size-14 shrink-0 flex items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white duration-300">
+                  <PenTool size={30} />
+                </div>
 
-            <div className="mt-10 flex items-center gap-4">
-              <div className="h-1 w-16 rounded-full bg-cyan-500"></div>
-              <span className="text-sm font-semibold text-slate-500">
-                Design & Development
-              </span>
+                <div className="flex-1">
+                  <h3 className="text-xl md:text-2xl font-bold text-slate-900">
+                    Figma
+                  </h3>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Wireframing & Interface Design
+                  </p>
+                </div>
+
+                <ArrowUpRight
+                  size={23}
+                  className="text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 duration-300"
+                />
+              </div>
+
+              {/* HTML5 */}
+              <div className="group flex items-center gap-5 py-7 border-b border-cyan-200/70 hover:pl-3 duration-300">
+                <span className="text-sm font-bold text-cyan-500 w-8">02</span>
+
+                <div className="size-14 shrink-0 flex items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white duration-300">
+                  <Code2 size={30} />
+                </div>
+
+                <div className="flex-1">
+                  <h3 className="text-xl md:text-2xl font-bold text-slate-900">
+                    HTML5
+                  </h3>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Semantic Web Structure
+                  </p>
+                </div>
+
+                <ArrowUpRight
+                  size={23}
+                  className="text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 duration-300"
+                />
+              </div>
+
+              {/* Tailwind CSS */}
+              <div className="group flex items-center gap-5 py-7 border-b border-cyan-200/70 hover:pl-3 duration-300">
+                <span className="text-sm font-bold text-cyan-500 w-8">03</span>
+
+                <div className="size-14 shrink-0 flex items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white duration-300">
+                  <Wind size={30} />
+                </div>
+
+                <div className="flex-1">
+                  <h3 className="text-xl md:text-2xl font-bold text-slate-900">
+                    Tailwind CSS
+                  </h3>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Responsive UI Styling
+                  </p>
+                </div>
+
+                <ArrowUpRight
+                  size={23}
+                  className="text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 duration-300"
+                />
+              </div>
+
+              {/* React.js */}
+              <div className="group flex items-center gap-5 py-7 border-b border-cyan-200/70 hover:pl-3 duration-300">
+                <span className="text-sm font-bold text-cyan-500 w-8">04</span>
+
+                <div className="size-14 shrink-0 flex items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white duration-300">
+                  <Atom size={30} />
+                </div>
+
+                <div className="flex-1">
+                  <h3 className="text-xl md:text-2xl font-bold text-slate-900">
+                    React.js
+                  </h3>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Interactive User Interfaces
+                  </p>
+                </div>
+
+                <ArrowUpRight
+                  size={23}
+                  className="text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 duration-300"
+                />
+              </div>
             </div>
-
-
           </div>
-
-          {/* Right Side - Technology List */}
-          <div className="relative">
-
-            {/* Figma */}
-            <div className="group flex items-center gap-5 py-7 border-b border-cyan-200/70 hover:pl-3 duration-300">
-
-              <span className="text-sm font-bold text-cyan-500 w-8">
-                01
-              </span>
-
-              <div className="size-14 shrink-0 flex items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white duration-300">
-                <PenTool size={30} />
-              </div>
-
-              <div className="flex-1">
-                <h3 className="text-xl md:text-2xl font-bold text-slate-900">
-                  Figma
-                </h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  Wireframing & Interface Design
-                </p>
-              </div>
-
-              <ArrowUpRight
-                size={23}
-                className="text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 duration-300"
-              />
-
-            </div>
-
-            {/* HTML5 */}
-            <div className="group flex items-center gap-5 py-7 border-b border-cyan-200/70 hover:pl-3 duration-300">
-
-              <span className="text-sm font-bold text-cyan-500 w-8">
-                02
-              </span>
-
-              <div className="size-14 shrink-0 flex items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white duration-300">
-                <Code2 size={30} />
-              </div>
-
-              <div className="flex-1">
-                <h3 className="text-xl md:text-2xl font-bold text-slate-900">
-                  HTML5
-                </h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  Semantic Web Structure
-                </p>
-              </div>
-
-              <ArrowUpRight
-                size={23}
-                className="text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 duration-300"
-              />
-
-            </div>
-
-            {/* Tailwind CSS */}
-            <div className="group flex items-center gap-5 py-7 border-b border-cyan-200/70 hover:pl-3 duration-300">
-
-              <span className="text-sm font-bold text-cyan-500 w-8">
-                03
-              </span>
-
-              <div className="size-14 shrink-0 flex items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white duration-300">
-                <Wind size={30} />
-              </div>
-
-              <div className="flex-1">
-                <h3 className="text-xl md:text-2xl font-bold text-slate-900">
-                  Tailwind CSS
-                </h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  Responsive UI Styling
-                </p>
-              </div>
-
-              <ArrowUpRight
-                size={23}
-                className="text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 duration-300"
-              />
-
-            </div>
-
-            {/* React.js */}
-            <div className="group flex items-center gap-5 py-7 border-b border-cyan-200/70 hover:pl-3 duration-300">
-
-              <span className="text-sm font-bold text-cyan-500 w-8">
-                04
-              </span>
-
-              <div className="size-14 shrink-0 flex items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white duration-300">
-                <Atom size={30} />
-              </div>
-
-              <div className="flex-1">
-                <h3 className="text-xl md:text-2xl font-bold text-slate-900">
-                  React.js
-                </h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  Interactive User Interfaces
-                </p>
-              </div>
-
-              <ArrowUpRight
-                size={23}
-                className="text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 duration-300"
-              />
-
-            </div>
-
-          </div>
-
         </div>
-
-      </div>
-    </section>
+      </section>
       {/* contact section  */}
       <section className="px-8 bg-cyan-50 md:px-32 md:mt-10 lg:mt-17 mask-t-from-95%">
         <div
@@ -620,7 +607,8 @@ export default function WebDesign() {
                   className="text-wrap text-lg mt-10 text-center"
                   color="#0F172A"
                 >
-                  Let's discuss your project, understand your requirements, and work together to bring your idea to life.
+                  Let's discuss your project, understand your requirements, and
+                  work together to bring your idea to life.
                 </p>
               </div>
               <div className="flex flex-col items-center md:flex-row py-3 gap-4 mt-3">
@@ -635,9 +623,10 @@ export default function WebDesign() {
                     className="group-hover:scale-150 duration-500 "
                   />
                 </Link>
-                <Link>
-                  <ContactModal />
-                </Link>
+                <Link to='/Pages/ContactPage'  className="group h-10 w-50 hover:scale-105 duration-500 items-center bg-cyan-700 text-white outline outline-cyan-900 flex gap-2 duration-500 text-nowrap px-6 py-3 rounded-xl font-bold text-md ">
+                Contact Me
+                <Send size={17} />
+              </Link>
               </div>
             </div>
           </div>
@@ -650,9 +639,8 @@ export default function WebDesign() {
           </div>
         </div>
       </section>
-       {/* Footer */}
-        <footer className="relative  isolate overflow-hidden bg-[#080F1E] text-slate-200 px-8 md:px-16 lg:px-32 pt-18 pb-6">
-
+      {/* Footer */}
+      <footer className="relative  isolate overflow-hidden bg-[#080F1E] text-slate-200 px-8 md:px-16 lg:px-32 pt-18 pb-6">
         {/* Background glow effects */}
         <div className="absolute -top-32 -right-20 -z-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
         <div className="absolute bottom-0 -left-20 -z-10 h-80 w-80 rounded-full bg-blue-600/10 blur-[120px]" />
@@ -661,145 +649,207 @@ export default function WebDesign() {
         <div className="absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4  gap-10 lg:gap-8">
+          {/* About and social media */}
+          <div>
+            <h2 className="text-2xl lg:text-3xl font-bold mb-5 text-white">
+              Sefatullah <span className="text-cyan-400">Wakilly.</span>
+            </h2>
 
-            {/* About and social media */}
-            <div>
-                <h2 className="text-2xl lg:text-3xl font-bold mb-5 text-white">
-                    Sefatullah <span className="text-cyan-400">Wakilly.</span>
-                </h2>
+            <p className="text-slate-400 leading-relaxed text-sm">
+              I'm a Frontend Website and Web Application Developer in Balkh,
+              Afghanistan. I build fast, secure, and modern websites and web
+              applications for your company.
+            </p>
 
-                <p className="text-slate-400 leading-relaxed text-sm">
-                    I'm a Frontend Website and Web Application Developer in Balkh, Afghanistan.
-                    I build fast, secure, and modern websites and web applications for your company.
-                </p>
-
-                <div className="flex flex-wrap gap-4 mt-7">
-                    <SiGit size={22} className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"/>
-                    <SiGithub size={22} className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"/>
-                    <FaLinkedinIn size={22} className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"/>
-                    <SiFacebook size={22} className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"/>
-                    <SiTiktok size={22} className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"/>
-                    <SiYoutube size={22} className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"/>
-                </div>
+            <div className="flex flex-wrap gap-4 mt-7">
+              <SiGit
+                size={22}
+                className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
+              />
+              <SiGithub
+                size={22}
+                className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
+              />
+              <FaLinkedinIn
+                size={22}
+                className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
+              />
+              <SiFacebook
+                size={22}
+                className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
+              />
+              <SiTiktok
+                size={22}
+                className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
+              />
+              <SiYoutube
+                size={22}
+                className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
+              />
             </div>
+          </div>
 
-            {/* Quick Links */}
-            <div>
-            <h3 className="font-bold text-lg text-white mb-5">
-                Quick Links
-            </h3>
+          {/* Quick Links */}
+          <div>
+            <h3 className="font-bold text-lg text-white mb-5">Quick Links</h3>
 
             <ul className="space-y-3 text-sm text-slate-400">
-                <li>
-                <Link to="/" className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300">
-                    Home
-                    <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"/>
+              <li>
+                <Link
+                  to="/"
+                  className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
+                >
+                  Home
+                  <ArrowUpRight
+                    size={16}
+                    className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
+                  />
                 </Link>
-                </li>
-                <li>
-                <Link to="/Services" className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300">
-                    Services
-                    <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"/>
+              </li>
+              <li>
+                <Link
+                  to="/Services"
+                  className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
+                >
+                  Services
+                  <ArrowUpRight
+                    size={16}
+                    className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
+                  />
                 </Link>
-                </li>
-                <li>
-                <Link to="/About" className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300">
-                    About
-                    <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"/>
+              </li>
+              <li>
+                <Link
+                  to="/About"
+                  className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
+                >
+                  About
+                  <ArrowUpRight
+                    size={16}
+                    className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
+                  />
                 </Link>
-                </li>
-                <li>
-                <Link to="/Portfolio" className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300">
-                    Portfolio
-                    <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"/>
+              </li>
+              <li>
+                <Link
+                  to="/Portfolio"
+                  className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
+                >
+                  Portfolio
+                  <ArrowUpRight
+                    size={16}
+                    className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
+                  />
                 </Link>
-                </li>
-                <li>
-                <Link to="/Products" className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300">
-                    Products
-                    <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"/>
+              </li>
+              <li>
+                <Link
+                  to="/Products"
+                  className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
+                >
+                  Products
+                  <ArrowUpRight
+                    size={16}
+                    className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
+                  />
                 </Link>
-                </li>
-                <li>
-                <Link to="/Blog" className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300">
-                    Blog
-                    <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"/>
+              </li>
+              <li>
+                <Link
+                  to="/Blog"
+                  className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
+                >
+                  Blog
+                  <ArrowUpRight
+                    size={16}
+                    className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
+                  />
                 </Link>
-                </li>
+              </li>
             </ul>
-            </div>
+          </div>
 
-            {/* My Products */}
-            <div>
-            <h3 className="font-bold text-lg text-white mb-5">
-                My Products
-            </h3>
+          {/* My Products */}
+          <div>
+            <h3 className="font-bold text-lg text-white mb-5">My Products</h3>
 
             <ul className="space-y-3 text-sm text-slate-400">
-                <li>
-                <a href="http://localhost:5175" target="_blank" rel="noopener noreferrer"
-                    className="group flex items-center gap-2 hover:text-cyan-400 transition-all">
-                    EasyCount
-                    <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100"/>
+              <li>
+                <a
+                  href="http://localhost:5175"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2 hover:text-cyan-400 transition-all"
+                >
+                  EasyCount
+                  <ArrowUpRight
+                    size={16}
+                    className="text-cyan-400 opacity-0 group-hover:opacity-100"
+                  />
                 </a>
-                </li>
+              </li>
 
-                <li className="group flex items-center gap-2 hover:text-cyan-400 transition-all cursor-pointer">
+              <li className="group flex items-center gap-2 hover:text-cyan-400 transition-all cursor-pointer">
                 MySelfPortfolio
-                <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100"/>
-                </li>
+                <ArrowUpRight
+                  size={16}
+                  className="text-cyan-400 opacity-0 group-hover:opacity-100"
+                />
+              </li>
 
-                <li className="group flex items-center gap-2 hover:text-cyan-400 transition-all cursor-pointer">
+              <li className="group flex items-center gap-2 hover:text-cyan-400 transition-all cursor-pointer">
                 Pharmacy System
-                <ArrowUpRight size={16} className="text-cyan-400 opacity-0 group-hover:opacity-100"/>
-                </li>
+                <ArrowUpRight
+                  size={16}
+                  className="text-cyan-400 opacity-0 group-hover:opacity-100"
+                />
+              </li>
             </ul>
-            </div>
+          </div>
 
-            {/* Contact */}
-            <div>
-            <h3 className="font-bold text-lg text-white mb-5">
-                Contact Me
-            </h3>
+          {/* Contact */}
+          <div>
+            <h3 className="font-bold text-lg text-white mb-5">Contact Me</h3>
 
             <ul className="space-y-4 text-sm text-slate-400">
-                <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
-                <SiGmail size={21} className="text-cyan-400 shrink-0"/>
+              <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
+                <SiGmail size={21} className="text-cyan-400 shrink-0" />
                 Contact@wakillysefatullah.com
-                </li>
+              </li>
 
-                <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
-                <FaPhone size={20} className="text-cyan-400 shrink-0"/>
+              <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
+                <FaPhone size={20} className="text-cyan-400 shrink-0" />
                 +93 784 620 462
-                </li>
+              </li>
 
-                <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
-                <FaLocationArrow size={20} className="text-cyan-400 shrink-0"/>
+              <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
+                <FaLocationArrow size={20} className="text-cyan-400 shrink-0" />
                 Balkh, Afghanistan
-                </li>
+              </li>
             </ul>
-            </div>
-
+          </div>
         </div>
 
         {/* Bottom Footer */}
         <div className="border-t border-cyan-400/20 mt-14 pt-6 flex flex-col md:flex-row justify-between items-center gap-5 text-xs md:text-sm text-slate-500">
+          <p className="flex items-center gap-1 flex-wrap justify-center">
+            Copyright <FaRegCopyright size={13} />
+            2026{" "}
+            <span className="text-slate-300 font-medium">
+              Sefatullah Wakilly.
+            </span>
+          </p>
 
-            <p className="flex items-center gap-1 flex-wrap justify-center">
-            Copyright <FaRegCopyright size={13}/>
-            2026 <span className="text-slate-300 font-medium">Sefatullah Wakilly.</span>
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             <a href="#" className="hover:text-cyan-400 transition-colors">
-                Terms of Service
+              Terms of Service
             </a>
             <a href="#" className="hover:text-cyan-400 transition-colors">
-                Privacy Policy
+              Privacy Policy
             </a>
-            </div>
+          </div>
         </div>
-        </footer>
+      </footer>
     </>
   );
 }

@@ -38,11 +38,28 @@ export default function Portfolio() {
                     and building responsive applications with the latest web technologies.
                 </p>
             </div>
-                <div className="flex flex-col md:flex-row gap-4 bg-linear-to-bl place-content-center place-items-center">
+                <div className="relative flex flex-col md:flex-row gap-4 bg-linear-to-bl place-content-center place-items-center">
                     <img
                     src="/images/ProjectPageHeroImage.png"
-                    className="w-full] rounded-2xl"
+                    className="w-full] rounded-2xl hidden md:block xl:hidden"
                     />
+                    <img src="images/EasyCount.png"
+                    className="w-2/3 shadow-2xl bottom-10 top-16 right-0 hidden xl:block hover:w-full duration-500
+                     -rotate-45 border-0 absolute hover:z-20 hover:rotate-0 hover:rounded-lg hover:h-full hover:top-0
+                     w-[330px] h-[150px] rounded-r-full" alt="" />
+
+                    <img src="images/webDesignAsProject.png"
+                     className="w-2/3 shadow-2xl bottom-10 top-16 right-30 hover:right-0 -rotate-45 border absolute
+                     hidden xl:block hover:w-full duration-500
+                     -rotate-45 border-0 absolute hover:z-30 hover:rotate-0 hover:rounded-lg hover:h-full hover:top-0
+                     w-[330px] h-[150px] rounded-r-full" />
+
+                     <img src="images/myPortfolio.png"
+                     className="w-2/3 shadow-2xl bottom-10 top-16 right-60 hover:right-0 -rotate-45 border absolute
+                     hidden xl:block hover:w-full duration-500
+                     -rotate-45 border-0  absolute hover:z-30 hover:rotate-0 hover:rounded-lg hover:h-full hover:top-0
+                     w-[330px] h-[150px] rounded-r-full" />
+
                 </div>
             </div>
         </section>

@@ -9,7 +9,6 @@ export default function Projects(){
             <section>
                 <ResponsiveNavbar/>
                 <section>
-
                 <section className="px-5 md:px-10 lg:px-20 py-16 md:py-24">
                     <div className="relative max-w-4xl mx-auto overflow-hidden rounded-3xl border border-cyan-100 bg-white px-6 py-16 md:px-16 md:py-20 text-center shadow-[0_15px_50px_rgba(8,145,178,0.10)]">
 

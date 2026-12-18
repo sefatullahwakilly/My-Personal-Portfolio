@@ -260,26 +260,36 @@ export default function ResponsiveNavbar() {
               Services
             </div>
 
-            <div className="absolute left-0 top-full hidden group-hover:block pt-4 w-52 z-50">
-              <div className="bg-white shadow-xl rounded-xl border p-4 space-y-4">
+            <div className="absolute top-full hidden group-hover:block origin-bottom duration-500 pt-4 w-fit z-50">
+              <div className="bg-white shadow-2xl border flex gap-5 rounded-xl divide-x-2 p-4 space-y-4">
                 <Link
                   to="/Pages/WebDev"
-                  className="block hover:text-cyan-700"
+                  className="block  text-nowrap shadow hover:shadow-2xl duration-300
+                  px-7 py-1 rounded-lg text-md lg:text-lg hover:text-cyan-700"
                 >
                   Web Development
                 </Link>
 
                 <Link
                   to="/Pages/WebDesign"
-                  className="block hover:text-cyan-700"
+                  className="block text-nowrap shadow hover:shadow-2xl duration-300
+                  px-7 py-1 rounded-lg text-md lg:text-lg hover:text-cyan-700"
                 >
                   Web Design
                 </Link>
                 <Link
-                  to="/Pages/WebDesign"
-                  className="block hover:text-cyan-700"
+                  to="/Pages/Services"
+                  className="block text-nowrap shadow hover:shadow-2xl duration-300
+                  px-7 py-1 rounded-lg text-md lg:text-lg hover:text-cyan-700"
                 >
-                  Web
+                  Services
+                </Link>
+                <Link
+                  to="/Pages/ContactPage"
+                  className="block text-nowrap shadow hover:shadow-2xl duration-300
+                  px-7 py-1 rounded-lg text-md lg:text-lg hover:text-cyan-700"
+                >
+                  ContactPage
                 </Link>
               </div>
             </div>
