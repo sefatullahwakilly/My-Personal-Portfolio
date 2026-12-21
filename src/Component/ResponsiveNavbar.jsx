@@ -284,13 +284,6 @@ export default function ResponsiveNavbar() {
                 >
                   Services
                 </Link>
-                <Link
-                  to="/Pages/ContactPage"
-                  className="block text-nowrap shadow hover:shadow-2xl duration-300
-                  px-7 py-1 rounded-lg text-md lg:text-lg hover:text-cyan-700"
-                >
-                  ContactPage
-                </Link>
               </div>
             </div>
           </li>

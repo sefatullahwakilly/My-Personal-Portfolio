@@ -1,31 +1,23 @@
-import { ArrowUpRight, LayoutDashboardIcon, Send, View } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, LayoutDashboardIcon, Send } from "lucide-react";
 import {
   FaCss3Alt,
   FaHtml5,
   FaJs,
-  FaLinkedinIn,
-  FaLocationArrow,
-  FaPhone,
   FaReact,
-  FaRegArrowAltCircleUp,
-  FaRegCopyright,
-  FaStar,
+  FaRegComment,
 } from "react-icons/fa";
 import {
-  SiFacebook,
   SiFigma,
   SiGit,
   SiGithub,
-  SiGmail,
   SiNpm,
   SiTailwindcss,
-  SiTiktok,
   SiVite,
-  SiYoutube,
 } from "react-icons/si";
-import { Link } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import ResponsiveNavbar from "../Component/ResponsiveNavbar";
-import ContactPage from "./ContactPage";
+import ReviewSection from "../Component/ReviewSection";
+import Footer from "./Footer";
 export default function About() {
   return (
     <>
@@ -50,11 +42,7 @@ export default function About() {
                 </h1>
 
                 <p className="font-serif text-justify pl-2 sm:pl-4 pb-3 text-sm sm:text-base lg:text-lg">
-                  {/* Asalamualikum (Hi) 👋 there, I am an intermediate level Frontend Web Developer and Software Engineering student at Balkh University,
-                    Afghanistan. I enjoy building modern, responsive, and user-friendly web interfaces using
-                    HTML, CSS, JavaScript, React.js, and Tailwind CSS. I am continuously improving my skills,
-                    working on practical projects, and exploring new technologies to grow as a professional
-                    web developer. */}
+
                   As-salamu alaykum! (Hi) 👋 I'm Sefatullah Wakilly, a Frontend
                   Developer and Software Engineering student at Balkh
                   University, Afghanistan. I enjoy building modern, responsive,
@@ -68,44 +56,17 @@ export default function About() {
                 </p>
               </div>
 
-              <div className="flex relative place-content-center place-items-center">
+              <div className="relative flex place-content-center place-items-center">
                 <img
                   src="images/removedbg.png"
                   className="w-[520px] z-10 max-h-[450px] rounded-2xl mask-r-from-90% mask-t-from-95% mask-l-from-80%"
                   alt="Sefatullah Wakilly"
                 />
-                <img
-                  src="images/removedbgwith.png"
-                  className="absolute z-0 h-[300px]"
-                  alt=""
-                />
               </div>
             </div>
           </section>
         </>
-        {/* <section className="bg-cyan-50 shadow-xl">
-                <ResponsiveNavbar/>
-                <div className="py-5 min-h-[360px] max-h-auto border-cyan-100 border-b-2 w-full grid md:grid-cols-2 gap-10 px-8 md:px-32">
-                    <div>
-                        <button className=" px-5 py-3 rounded-2xl font-bold border-cyan-300 border bg-cyan-200/50 my-4 shadow-2xl">About</button>
-                        <h1 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-3 my-6 pl-5">Sefatullah Wakilly</h1>
-                        <p className="font-serif text-justify pl-2 sm:pl-4 pb-3 text-sm sm:text-base lg:text-lg">
-                            Asalamualikum (Hi) 👋 there, I am an intermediate level Frontend Web Developer and Software Engineering student at Balkh University,
-                            Afghanistan. I enjoy building modern, responsive, and user-friendly web interfaces using
-                            HTML, CSS, JavaScript, React.js, and Tailwind CSS. I am continuously improving my skills,
-                            working on practical projects, and exploring new technologies to grow as a professional
-                            web developer.
-                        </p>
-                    </div>
-                    <div className="place-content-center place-items-center">
-                        <img src="images/Modern Teal Developer Portfolio Portrait.png"
-                        className="w-[520px] max-h-[450px] rounded-2xl mask-r-from-90% mask-t-from-95% mask-l-from-80%"
-                        alt="" />
-                    </div>
-                </div>
-            </section> */}
-        {/* just about  */}
-        <div className="py-5 group mt-64 md:mt-24 place-items-center place-content-center min-h-[360px] max-h-[500px] lg:mt-14 w-full grid md:grid-cols-2 gap-y-10 px-8 md:px-32">
+        <div className="py-5 h-screen group mt-64 md:mt-24 place-items-center place-content-center  lg:mt-14 w-full grid md:grid-cols-2 gap-y-10 px-8 md:px-32">
           <div className="flex flex-col gap-y-2 gap-y-2 xl:gap-y-4 ">
             <p className="text-lg md:text-2xl lg:text-3xl font-bold ">About</p>
 
@@ -130,15 +91,11 @@ export default function About() {
               concept to launch and provide ongoing support as you grow.
             </p>
             <div className=" flex gap-5">
-              <Link
-                to="/"
-                className="cursor-pointer bg-cyan-700 flex gap-2 items-center hover:bg-cyan-600
-                                px-3 py-2 rounded-xl text-white font-bold w-48 h-10 text-center"
-              >
-                <View size={15} />
-                View Portfolio
+              <Link to="/Portfolio" className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 px-6 py-3 font-semibold text-white">
+                  <BriefcaseBusiness size={20} strokeWidth={2.5} />
+                  View Portfolio
               </Link>
-              <Link className="border cursor-pointer px-8 py-2 items-center font-semibold flex gap-2 rounded-xl hover:bg-cyan-700 duration-500 hover:text-white">
+              <Link to='/Services' className="border cursor-pointer px-8 py-2 items-center font-semibold flex gap-2 rounded-xl hover:bg-cyan-700 duration-500 hover:text-white">
                 <LayoutDashboardIcon size={15} />
                 Services
               </Link>
@@ -447,152 +404,9 @@ export default function About() {
           </div>
         </section>
         {/* what Clients says  */}
-        <section className="px-8 md:px-32 mt-20 md:mt-24 lg:mt-30">
-          <button
-            className="bg-cyan-100 border-2 border-cyan-300/70 px-5 py-2 text-xs
-                    md:text-sm opacity-80 rounded-full font-bold text-center"
-          >
-            Exhibition Review
-          </button>
-          <h1 className="my-4 text-lg md:text-2xl lg:text-3xl xl:text-4xl font-semibold ">
-            What Clients say
-          </h1>
-          <div className="grid grid-cols-1 md:grid-cols-2 ">
-            <div className="flex gap-2">
-              <h1 className="text-2xl font-bold">4.0</h1>
-              <div>
-                <p>⭐⭐⭐⭐</p>
-                <p className="opacity-70">Based on 4 reviews</p>
-              </div>
-            </div>
-            <div className="flex gap-5 place-content-end">
-              <button className="px-8 items-center py-2 cursor-pointer rounded-full  border border-cyan-300 flex gap-2">
-                See all reviews
-                <FaRegArrowAltCircleUp size={20} />
-              </button>
-              <button
-                className="px-8 items-center py-2 cursor-pointer rounded-full  border border-cyan-500 flex gap-2
-                        font-bold bg-cyan-300/50"
-              >
-                Write a review
-              </button>
-            </div>
-          </div>
-          {/* reviews  */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-transparent shadow-2xl border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
-              <div className="flex gap-5 ">
-                <img
-                  src="images/present.jpg"
-                  className="w-12 h-12 rounded-full"
-                  alt=""
-                />
-                <div>
-                  <h1 className="font-bold">Ahmad Ahmadi</h1>
-                  <div className="flex gap-2 items-center">
-                    <p className="text-xs flex flex-2">
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                    </p>
-                    <p>2 month ago</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex"></div>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Veritatis inventore, vel esse dolorum officia provident quia est
-                cumque, assumenda veniam sequi. Sequi maxime distinctio
-                consectetur assumenda tempora dignissimos iure autem!
-              </p>
-            </div>
-            <div className="bg-transparent shadow-2xl border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
-              <div className="flex gap-5 ">
-                <img
-                  src="images/mobileAppDesign.png"
-                  className="w-12 h-12 rounded-full"
-                  alt=""
-                />
-                <div>
-                  <h1 className="font-bold">Samadullah</h1>
-                  <div className="flex gap-2 items-center">
-                    <p className="text-xs flex flex-2">
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                    </p>
-                    <p>2 days ago</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex"></div>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Veritatis inventore, vel esse dolorum officia provident quia est
-                cumque, assumenda veniam sequi. Sequi maxime distinctio
-                consectetur assumenda tempora dignissimos iure autem!
-              </p>
-            </div>
-            <div className="bg-transparent shadow-2xl border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
-              <div className="flex gap-5 ">
-                <img
-                  src="images/allTefl.jpg"
-                  className="w-12 h-12 rounded-full"
-                  alt=""
-                />
-                <div>
-                  <h1 className="font-bold">Akram Sarwari</h1>
-                  <div className="flex gap-2 items-center">
-                    <p className="text-xs flex flex-2">
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                    </p>
-                    <p>4 month ago</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex"></div>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Veritatis inventore, vel esse dolorum officia provident quia est
-                cumque, assumenda veniam sequi. Sequi maxime distinctio
-                consectetur assumenda tempora dignissimos iure autem!
-              </p>
-            </div>
-            <div className="bg-transparent shadow-2xl border border-cyan-300/30 hover:scale-105 duration-500 rounded-xl p-5">
-              <div className="flex gap-5 ">
-                <img
-                  src="images/123.jpg"
-                  className="w-12 h-12 rounded-full"
-                  alt=""
-                />
-                <div>
-                  <h1 className="font-bold">Najib Balkhi</h1>
-                  <div className="flex gap-2 items-center">
-                    <p className="text-xs flex flex-2">
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                      <FaStar className="text-amber-400" />
-                    </p>
-                    <p>8 month ago</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex"></div>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Veritatis inventore, vel esse dolorum officia provident quia est
-                cumque, assumenda veniam sequi. Sequi maxime distinctio
-                consectetur assumenda tempora dignissimos iure autem!
-              </p>
-            </div>
-          </div>
+        <section className="px-8 md:px-25 mt-20 md:mt-24 lg:mt-30">
+          <Outlet/>
+          <ReviewSection/>
         </section>
         {/* End image section  */}
         <section className="px-8 bg-cyan-50 md:px-32 mt-60 md:mt-24 lg:mt-30  mask-t-from-95%">
@@ -623,19 +437,18 @@ export default function About() {
                     Have you a project in mind? I'd love to hear about it.
                   </p>
                 </div>
-                <div className="flex flex-col items-center md:flex-row py-3 gap-4 mt-3">
+                <div className="flex flex-col md:flex-row py-3 gap-4 mt-3">
                   <Link
-                    to="*"
+                    to="/Pages/RightReviewModal"
                     className="cursor-pointer bg-cyan-700 flex gap-2 place-content-center place-items-center
-                                px-3 py-2 rounded-xl text-white font-bold w-48 h-10 hover:scale-105 duration-500 group"
+                             py-2 rounded-xl text-white font-bold w-48 h-10 hover:scale-105 duration-500 group"
                   >
+                    <FaRegComment size={16}
+                      className=" duration-200 "/>
                     Contact
-                    <ArrowUpRight
-                      size={20}
-                      className="group-hover:scale-150 duration-500 "
-                    />
+                    <ArrowRight size={20}/>
                   </Link>
-                  <Link to='/Pages/ContactPage'  className="group h-10 w-50 hover:scale-105 duration-500 items-center bg-cyan-700 text-white outline outline-cyan-900 flex gap-2 duration-500 text-nowrap px-6 py-3 rounded-xl font-bold text-md ">
+                  <Link to='/ContactPage'  className="group h-10 w-50 hover:scale-105 duration-500 items-center bg-cyan-700 text-white outline outline-cyan-900 flex gap-2 duration-500 text-nowrap px-6 py-3 rounded-xl font-bold text-md ">
                 Contact Me
                 <Send size={17} />
               </Link>
@@ -651,221 +464,7 @@ export default function About() {
             </div>
           </div>
         </section>
-
-        {/* Footer */}
-        <footer className="relative  isolate overflow-hidden bg-[#080F1E] text-slate-200 px-8 md:px-16 lg:px-32 pt-18 pb-6">
-          {/* Background glow effects */}
-          <div className="absolute -top-32 -right-20 -z-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
-          <div className="absolute bottom-0 -left-20 -z-10 h-80 w-80 rounded-full bg-blue-600/10 blur-[120px]" />
-
-          {/* Top accent line */}
-          <div className="absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4  gap-10 lg:gap-8">
-            {/* About and social media */}
-            <div>
-              <h2 className="text-2xl lg:text-3xl font-bold mb-5 text-white">
-                Sefatullah <span className="text-cyan-400">Wakilly.</span>
-              </h2>
-
-              <p className="text-slate-400 leading-relaxed text-sm">
-                I'm a Frontend Website and Web Application Developer in Balkh,
-                Afghanistan. I build fast, secure, and modern websites and web
-                applications for your company.
-              </p>
-
-              <div className="flex flex-wrap gap-4 mt-7">
-                <SiGit
-                  size={22}
-                  className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
-                />
-                <SiGithub
-                  size={22}
-                  className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
-                />
-                <FaLinkedinIn
-                  size={22}
-                  className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
-                />
-                <SiFacebook
-                  size={22}
-                  className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
-                />
-                <SiTiktok
-                  size={22}
-                  className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
-                />
-                <SiYoutube
-                  size={22}
-                  className="text-slate-400 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-pointer"
-                />
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div>
-              <h3 className="font-bold text-lg text-white mb-5">Quick Links</h3>
-
-              <ul className="space-y-3 text-sm text-slate-400">
-                <li>
-                  <Link
-                    to="/"
-                    className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
-                  >
-                    Home
-                    <ArrowUpRight
-                      size={16}
-                      className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
-                    />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/Services"
-                    className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
-                  >
-                    Services
-                    <ArrowUpRight
-                      size={16}
-                      className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
-                    />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/About"
-                    className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
-                  >
-                    About
-                    <ArrowUpRight
-                      size={16}
-                      className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
-                    />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/Portfolio"
-                    className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
-                  >
-                    Portfolio
-                    <ArrowUpRight
-                      size={16}
-                      className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
-                    />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/Products"
-                    className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
-                  >
-                    Products
-                    <ArrowUpRight
-                      size={16}
-                      className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
-                    />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/Blog"
-                    className="group flex items-center gap-2 hover:text-cyan-400 hover:translate-x-1 transition-all duration-300"
-                  >
-                    Blog
-                    <ArrowUpRight
-                      size={16}
-                      className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-all"
-                    />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* My Products */}
-            <div>
-              <h3 className="font-bold text-lg text-white mb-5">My Products</h3>
-
-              <ul className="space-y-3 text-sm text-slate-400">
-                <li>
-                  <a
-                    href="http://localhost:5175"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-2 hover:text-cyan-400 transition-all"
-                  >
-                    EasyCount
-                    <ArrowUpRight
-                      size={16}
-                      className="text-cyan-400 opacity-0 group-hover:opacity-100"
-                    />
-                  </a>
-                </li>
-
-                <li className="group flex items-center gap-2 hover:text-cyan-400 transition-all cursor-pointer">
-                  MySelfPortfolio
-                  <ArrowUpRight
-                    size={16}
-                    className="text-cyan-400 opacity-0 group-hover:opacity-100"
-                  />
-                </li>
-
-                <li className="group flex items-center gap-2 hover:text-cyan-400 transition-all cursor-pointer">
-                  Pharmacy System
-                  <ArrowUpRight
-                    size={16}
-                    className="text-cyan-400 opacity-0 group-hover:opacity-100"
-                  />
-                </li>
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h3 className="font-bold text-lg text-white mb-5">Contact Me</h3>
-
-              <ul className="space-y-4 text-sm text-slate-400">
-                <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
-                  <SiGmail size={21} className="text-cyan-400 shrink-0" />
-                  Contact@wakillysefatullah.com
-                </li>
-
-                <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
-                  <FaPhone size={20} className="text-cyan-400 shrink-0" />
-                  +93 784 620 462
-                </li>
-
-                <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
-                  <FaLocationArrow
-                    size={20}
-                    className="text-cyan-400 shrink-0"
-                  />
-                  Balkh, Afghanistan
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Bottom Footer */}
-          <div className="border-t border-cyan-400/20 mt-14 pt-6 flex flex-col md:flex-row justify-between items-center gap-5 text-xs md:text-sm text-slate-500">
-            <p className="flex items-center gap-1 flex-wrap justify-center">
-              Copyright <FaRegCopyright size={13} />
-              2026{" "}
-              <span className="text-slate-300 font-medium">
-                Sefatullah Wakilly.
-              </span>
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-6">
-              <a href="#" className="hover:text-cyan-400 transition-colors">
-                Terms of Service
-              </a>
-              <a href="#" className="hover:text-cyan-400 transition-colors">
-                Privacy Policy
-              </a>
-            </div>
-          </div>
-        </footer>
+        <Footer/>
       </section>
     </>
   );

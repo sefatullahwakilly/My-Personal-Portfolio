@@ -15,6 +15,8 @@ import Products from "./Pages/Products";
 import Services from "./Pages/Services";
 import WebDesign from "./Pages/WebDesign";
 import WebDev from "./Pages/WebDev";
+import RightReviewModal from "./Pages/RightReviewModal";
+import AllReviews from "./Component/AllReviews";
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(true);
@@ -52,7 +54,6 @@ export default function App() {
         <Route path="WebDev" element={<WebDev />} />
         <Route path="WebDesign" element={<WebDesign />} />
         <Route path="Services" element={<Services />} />
-        <Route path="ContactPage" element={<ContactPage />} />
       </Route>
 
       {/* Portfolio routes */}
@@ -62,8 +63,13 @@ export default function App() {
         <Route path="DesktopSoftwares" element={<DesktopSoftwares />} />
       </Route>
 
+      
       <Route path="/Products" element={<Products />} />
-
+      <Route path="/Services" element={<Services/>}/>
+      <Route path="/ContactPage" element={<ContactPage/>}/>
+      <Route path="/Pages/RightReviewModal" element={<RightReviewModal/>}/>
+      <Route path="write-review" element={<RightReviewModal/>}/>
+      <Route path="/all-reviews" element={<AllReviews/>}/>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );

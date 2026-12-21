@@ -33,10 +33,10 @@ export default function AnimatedRole() {
         <span
           className={`
             absolute inset-0 flex place-content-center place-items-center
-            whitespace-nowrap 
+            whitespace-nowrap
             text-lg sm:text-2xl lg:text-3xl
             font-bold text-cyan-500
-            transition-all duration-700 ease-in-out 
+            transition-all duration-700 ease-in-out
             ${
               visible
                 ? "translate-y-0 opacity-100"

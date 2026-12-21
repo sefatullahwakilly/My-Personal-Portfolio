@@ -23,20 +23,34 @@ export default function Portfolio() {
       <ResponsiveNavbar/>
       <main className=" w-full">
         <section>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 h-auto md:h-[400px] p-5 mx-auto px-10 md:px-30">
-            <div className="space-y-5 p-6">
-                <p className="px-5 py-1 text-sm md:text-md font-sans font-semibold bg-cyan-100 border-cyan-200 border-2 rounded-2xl inline">
+            <div className="grid grid-cols-1 bg-gradient-to-r from-cyan-800 to-cyan-600 md:grid-cols-2 gap-5 h-auto md:h-[400px] p-5 mx-auto px-10 md:px-30">
+            <div className="space-y-5 p-6 ">
+                <p className="px-5 py-1  text-sm md:text-md font-sans font-semibold bg-cyan-100 border-cyan-200 border-2 rounded-2xl inline">
                     Portfolio
                 </p>
-                <h1 className="text-2xl md:text-3xl lg:text-4xl font-sans font-bold mt-4 md:mt-8">
+                <h1 className="text-2xl text-white md:text-3xl lg:text-4xl font-sans font-bold mt-4 md:mt-8">
                     Projects
                 </h1>
-                <p>
+                <p className="text-white">
                     Explore my collection of web development and software projects,
                     where I turn ideas into practical, user-friendly digital experiences.
                     Each project reflects my passion for clean code, modern design,
                     and building responsive applications with the latest web technologies.
                 </p>
+                <div className="flex gap-x-4 relative bg-amber-200">
+                    <div className="absolute z-40 border rounded-full hover:scale-110 duration-300">
+                      <img src="images/seconddesinging.png" className="size-8 rounded-full" alt="" />
+                    </div>
+                    <div className="absolute left-7 border z-30 rounded-full hover:scale-110 duration-300">
+                      <img src="images/present.jpg" className=" size-8 rounded-full" alt="" />
+                    </div>
+                    <div className="absolute left-13  z-20 border rounded-full hover:scale-110 duration-300">
+                      <img src="images/pharmacyManagement.png" className="size-8 rounded-full" alt="" />
+                    </div>
+                    <div className="absolute left-20 z-10 border rounded-full hover:scale-110 duration-300">
+                      <img src="images/domainRegistraion.png" className="size-8 rounded-full" alt="" />
+                    </div>
+                </div>
             </div>
                 <div className="relative flex flex-col md:flex-row gap-4 bg-linear-to-bl place-content-center place-items-center">
                     <img

@@ -23,12 +23,12 @@ export default function HeroImageSlider() {
   }, []);
 
   return (
-    <div className=" relative w-full lg:w-[550px] shrink-0 mx-auto ">
+    <div className=" relative w-full lg:w-[600px] shrink-0 mx-auto ">
 
       {/* Large Image Container */}
-      <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[550px]
+      <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[650px]
                       overflow-hidden rounded-[28px]
-                      border-[6px] border-cyan-100 shadow-2xl ">
+                      border-[6px] border-cyan-100 shadow-2xl">
 
         {images.map((image, index) => (
           <img
