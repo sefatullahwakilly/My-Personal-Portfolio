@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getReviews } from "../utils/reviews";
 import { ExternalLink } from "lucide-react";
-import { FaPen, FaPenAlt, FaPencilAlt, FaPencilRuler, FaPenFancy, FaPenNib, FaPenSquare } from "react-icons/fa";
+import { FaPen } from "react-icons/fa";
 
 // Individual Review Card
 function ReviewCard({ review }) {

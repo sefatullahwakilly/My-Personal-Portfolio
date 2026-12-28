@@ -43,22 +43,15 @@ export default function WebDev() {
         <ResponsiveNavbar />
         {/* hero section  */}
         <div
-          className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full px-14 md:px-20 lg:px-30
-        "
-        >
+          className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-5 w-full px-4 md:px-20 lg:px-30">
           <div>
             <div>
-              <p
-                className="font-semibold text-md text-cyan-600 opacity-60
-                    mt-7"
-              >
+              <p className="font-semibold text-md text-cyan-600 opacity-60 mt-7">
                 Home / Services /{" "}
                 <span className="font-bold text-cyan-800">Web Development</span>
               </p>
               <div
-                className="flex items-center w-[240px] gap-3 border border-cyan-200 shadow-2xl rounded-full px-1 place-content-center
-                     py-1 font-bold text-sm my-5 bg-cyan-50 "
-              >
+                className="flex items-center w-[240px] gap-3 border border-cyan-200 shadow-2xl rounded-full px-1 place-content-centerpy-1 font-bold text-sm my-5 bg-cyan-50 ">
                 <Code2Icon size={15} />
                 Web Development - Balkh
               </div>
@@ -75,18 +68,19 @@ export default function WebDev() {
                 I help businesses strengthen their online presence and grow in
                 the digital world.
               </p>
-              <div className="flex gap-5 my-8">
-                <Link to='/Pages/RightReviewModal' className="flex gap-2 items-center bg-cyan-200 px-5 py-2 rounded-full text-black font-bold">
+              <div className="flex gap-2 lg:gap-5 my-8">
+                <Link to='/Pages/RightReviewModal' className="flex gap-2 items-center bg-cyan-200 px-5 py-2
+                 rounded-full text-black lg:font-bold text-nowrap">
                   <FaRegComment size={16} />
                   Get a quate
                 </Link>
-                <button className="flex items-center gap-4 border border-cyan-300 px-5 py-2 rounded-full text-black font-bold">
+                <button className="flex items-center gap-2 lg:gap-4 border border-cyan-300 px-5 py-2 rounded-full text-black font-bold">
                   <SiWhatsapp size={20} className="text-cyan-400" />
                   WhatsApp
                 </button>
               </div>
               {/* boxes  */}
-              <div className="flex gap-8">
+              <div className="flex gap-3 lg:gap-8">
                 <div
                   className="bg-transparent shadow-2xl border border-cyan-700
                         p-5 w-72 h-20 md:w-[130px] md:h-[110px] hover:scale-110 duration-500 hover:bg-cyan-900 hover:text-white rounded-xl place-content-center place-items-center"
@@ -129,7 +123,7 @@ export default function WebDev() {
           </div>
           <div className=" items-center content-center">
             <img
-              src="/images/firtsdesingning.png"
+              src="/images/webDevelop.jpg"
               className="rounded-xl hover:shadow"
               alt="asdfsd"
             />
@@ -139,14 +133,9 @@ export default function WebDev() {
       {/* idea  */}
       <section className="mt-6 md:mt-27">
         <div
-          className="bg-cyan-100 rounded-2xl border-cyan-800 border-2
-             p-2 md:p-5 mx-14 md:mx-20 lg:mx-30 flex flex-col md:flex-row items-center justify-between"
-        >
+          className="bg-cyan-100 rounded-2xl border-cyan-800 border-2 p-2 md:p-5 mx-4 md:mx-20 lg:mx-30 flex flex-col md:flex-row items-center justify-between">
           <div className="flex flex-col md:flex-row gap-2">
-            <h1
-              className="text-start text-xs md:text-lg lg:text-xl font-light  md:font-semibold
-                    font-sans "
-            >
+            <h1 className="text-start text-xs md:text-lg lg:text-xl font-light  md:font-semibold font-sans">
               Have any ideas? | I'd love to hear from you about it.{" "}
             </h1>
             <p className="items-bottom">
@@ -154,45 +143,32 @@ export default function WebDev() {
             </p>
           </div>
           <Link to="/Pages/RightReviewModal"
-            className="bg-cyan-200 h-12 hover:bg-cyan-300 group font-bold border-cyan-500 border-2 shadow-2xl px-6 rounded-2xl flex gap-2 items-center
-                "
-          >
+            className="bg-cyan-200 h-12 hover:bg-cyan-300 group font-bold border-cyan-500 border-2 shadow-2xl px-6 rounded-2xl flex gap-2 items-center">
             Share
             <ArrowUpRight
               size={20}
-              className="group-hover:text-cyan-700 text-cyan-500 group-hover:-translate-y-1.5
-                    duration-300 group-hover:translate-x-1.5"
-            />
+              className="group-hover:text-cyan-700 text-cyan-500 group-hover:-translate-y-1.5 duration-300 group-hover:translate-x-1.5"/>
           </Link>
         </div>
       </section>
       {/* What I offer — Types of web development services  */}
       <section className="mt-30">
         <h1
-          className="font-bold font-sans text-lg md:text-xl lg:text-3xl xl:text-4xl
-                    text-center my-8"
-        >
+          className="font-bold font-sans text-lg md:text-xl lg:text-3xl xl:text-4xl text-center my-8">
           What I offer — Types of web development services
         </h1>
-        <div className="mx-14 md:mx-20 lg:mx-30 mb-8">
+        <div className="mx-5 md:mx-20 lg:mx-30 mb-8">
           <p
-            className="items-bottom bg-cyan-50 px-6 my-3  shadow-2xl shadow-cyan-600 text-cyan-400 inline-block
-                    rounded-full"
-          >
+            className="items-bottom bg-cyan-50 px-6 my-3  shadow-2xl shadow-cyan-600 text-cyan-400 inline-block rounded-full">
             Websites | Web Applications | Databases
           </p>
         </div>
-        <div className="flex flex-col items-center mx-14 md:mx-20 lg:mx-30 ">
+        <div className="flex flex-col items-center mx-4 md:mx-20 lg:mx-30 ">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 justify-items-center">
             {/* business  */}
-            <div
-              className="w-[300px] xl:w-[400px] min-w-0 h-auto p-5 shadow-xl hover:shadow-2xl group/outer duration-500 border-t-4 rounded-xl
-                    hover:border-t-2  border-t-cyan-800 hover:-translate-y-5"
+            <div className="w-[300px] xl:w-[400px] min-w-0 h-auto p-5 shadow-xl hover:shadow-2xl group/outer duration-500 border-t-4 rounded-xl hover:border-t-2  border-t-cyan-800 hover:-translate-y-5"
             >
-              <p
-                className="text-md md:text-lg font-bold font-sans my-4 bg-cyan-50 hover:bg-cyan-100 px-4 rounded-full
-                         inline-block py-1"
-              >
+              <p className="text-md md:text-lg font-bold font-sans my-4 bg-cyan-50 hover:bg-cyan-100 px-4 rounded-full inline-block py-1">
                 01 / Service
               </p>
               <img
@@ -233,13 +209,8 @@ export default function WebDev() {
             </div>
             {/* Personal Portfolio Websites  */}
             <div
-              className="w-[300px] xl:w-[400px] h-auto group/outer p-5 shadow-xl hover:shadow-2xl duration-500  border-t-4 rounded-xl
-                    hover:border-t-8 hover:-translate-y-5 border-t-cyan-800"
-            >
-              <p
-                className="text-md md:text-lg font-bold font-sans my-4 bg-cyan-50 hover:bg-cyan-100 px-4 rounded-full
-                         inline-block py-1"
-              >
+              className="w-[300px] xl:w-[400px] h-auto group/outer p-5 shadow-xl hover:shadow-2xl duration-500  border-t-4 rounded-xl  hover:border-t-8 hover:-translate-y-5 border-t-cyan-800" >
+              <p className="text-md md:text-lg font-bold font-sans my-4 bg-cyan-50 hover:bg-cyan-100 px-4 rounded-full inline-block py-1"  >
                 02 / Service
               </p>
               <img
@@ -280,13 +251,9 @@ export default function WebDev() {
             </div>
             {/* Landing Pages  */}
             <div
-              className="w-[300px] xl:w-[400px] h-auto group p-5 shadow-xl hover:shadow-2xl duration-500  border-t-4 rounded-xl
-                    hover:border-t-8 hover:scale-105 border-t-cyan-800"
-            >
+              className="w-[300px] xl:w-[400px] h-auto group p-5 shadow-xl hover:shadow-2xl duration-500  border-t-4 rounded-xl hover:border-t-8 hover:scale-105 border-t-cyan-800" >
               <p
-                className="text-md md:text-lg font-bold font-sans my-4 bg-cyan-50 hover:bg-cyan-100 px-4 rounded-full
-                         inline-block py-1"
-              >
+                className="text-md md:text-lg font-bold font-sans my-4 bg-cyan-50 hover:bg-cyan-100 px-4 rounded-full inline-block py-1" >
                 03 / Service
               </p>
               <img
@@ -675,6 +642,7 @@ export default function WebDev() {
                   className="cursor-pointer bg-cyan-700 flex gap-2 place-content-center place-items-center
                                 px-3 py-2 rounded-xl text-white font-bold w-48 h-10 hover:scale-105 duration-500 group"
                 >
+                  <FaRegComment size={16}/>
                   Contact
                   <ArrowUpRight
                     size={20}

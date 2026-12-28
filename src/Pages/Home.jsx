@@ -24,12 +24,20 @@ import ResponsiveNavbar from "../Component/ResponsiveNavbar.jsx";
 import ReviewSection from "../Component/ReviewSection.jsx";
 import Footer from "./Footer.jsx";
 export default function Home() {
+  // popup for services
+  const showPopup = ()=>{
+    alert(`There is no others yet, please wait we will add them`)
+  }
+  // popup for projects
+  const projectsShowPopup = ()=>{
+    confirm('We will share with you when we create.')
+  }
   return (
-    <section className="w-full items-center ">
+    <section className="w-full">
       <ResponsiveNavbar />
-      <section className="grid grid-cols-1 md:grid-cols-2 p-3 sm:p-5 md:p-8 lg:p-10 mx-14 md:mx-24">
+      <section className="grid grid-cols-1 md:grid-cols-2 p-3 sm:p-5 md:p-4 lg:p-5 mx-3 xl:mx-20">
         {/* Hero - text */}
-        <div className="min-w-0 p-2 md:p-5 ">
+        <div className="min-w-0 p-2 md:p-5">
           <p className="shadow-2xl bg-olive-50 outline outline-slate-200 hidden md:text-sm lg:text-lg px-2 md:px-4 py-1 rounded-full md:inline-block">
             السلام عليكم / سلام 👋 (Asalamualikum / Salam) there, I am
           </p>
@@ -46,7 +54,7 @@ export default function Home() {
           <h5 className="bg-olive-100 my-2 text-center mb-4 md:mb-0 md:my-6 inline-block ml-0 md:ml-5 py-1 px-2 md:px-6 rounded-full  text-sm">
             Website Developer for Afghan businesses | Web Designer Balkh
           </h5>
-          <p className="font-serif text-justify pl-2 sm:pl-4 pb-3 text-sm sm:text-base lg:text-lg">
+          <p className="font-serif pl-2 sm:pl-4 pb-3 text-sm sm:text-base lg:text-lg">
             I'm a Frontend Web Developer and Software Engineering student at
             Balkh University, Afghanistan. I enjoy building modern, responsive,
             and user-friendly web interfaces using HTML, CSS, JavaScript,
@@ -56,7 +64,7 @@ export default function Home() {
           </p>
           {/* Statistics */}
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 items-center">
-            <Boxes name={`3+`} text={"Projects"} />
+            <Boxes name={`2+`} text={"Projects"} />
             <Boxes name={`0`} text={`Clients`} />
             <Boxes name={"8+"} text={"Months"} />
           </div>
@@ -89,9 +97,9 @@ export default function Home() {
           </div>
         </div>
         {/* Hero - image */}
-        <div className="place-content-center place-items-center relative min-w-0 w-full">
-          <div className="w-full xl:max-w-[550px] mx-auto min-w-0 ">
-            <HeroImageSlider />
+        <div className="relative min-w-0 w-full">
+          <div className="flex place-content-center w-full my-6 lg:my-0 xl:max-w-[550px] mx-auto min-w-[300px]">
+            <HeroImageSlider/>
           </div>
           <div className="relative -top-10/12 left-5/12 animate-pulse place-items-center place-content-center w-40 h-40 rounded-full outline-blue-200/50 outline-2">
             <div className="absolute top-9 animate-spin place-items-center place-content-center w-30 h-30 rounded-full outline-blue-200/50 outline-2">
@@ -103,7 +111,7 @@ export default function Home() {
       {/* balkh University  */}
       <section className="relative">
         <div
-          className="my-4 h-auto mx-14 md:mx-30 p-4 md:p-8 bg-cyan-900
+          className="my-4 h-auto mx-5 md:mx-30 p-4 md:p-8 bg-cyan-900
                 text-white rounded-3xl hover:scale-105 duration-500 shadow-2xl"
         >
           <p
@@ -123,7 +131,7 @@ export default function Home() {
       </section>
       {/* languages and tools  */}
       <section className="">
-        <div className="items-center content-center mx-14 md:mx-30 mt-20">
+        <div className="items-center content-center mx-7 md:mx-30 mt-20">
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center">
             Languages And Tools I Use
           </h1>
@@ -158,7 +166,7 @@ export default function Home() {
       </section>
       {/* services section  */}
       <section
-        className="grid grid-cols-1 gap-5 p-3 sm:p-5 md:p-8 lg:p-10 mx-14 mt-10 md:mt-14 md:mx-30
+        className="grid grid-cols-1 gap-5 p-3 sm:p-5 md:p-8 lg:p-10 mx-3 mt-10 md:mt-14 md:mx-30
             place-content-center place-items-center"
       >
         {/* info  */}
@@ -256,7 +264,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <button
+        <button onClick={showPopup}
           className="bg-cyan-100 border border-cyan-500 px-8 py-2 mt-10 w-60 h-10 rounded-full font-semibold font-sans group
                     flex gap-4 place-content-center place-items-center hover:bg-cyan-200"
         >
@@ -270,7 +278,7 @@ export default function Home() {
 
       {/* Featured Projects section  */}
       <section
-        className="grid grid-cols-1 gap-5 p-3 sm:p-5 md:p-8 lg:p-10 mx-14 mt-10 md:mt-14 md:mx-30
+        className="grid grid-cols-1 gap-5 p-3 sm:p-5 md:p-8 lg:p-10 mx-3 mt-10 md:mt-14 md:mx-30
             place-content-center place-items-center"
       >
         {/* info  */}
@@ -413,14 +421,13 @@ export default function Home() {
           <div className="overflow-hidden group shadow-xl rounded-xl hover:scale-105 duration-500 hover:shadow-2xl hover:border-t-4 border-t">
             <div className="w-full ">
                 <img
-                  src="images/Designing.png"
+                  src="images/FigmaDesign.png"
                   className=" rounded-t-xl group-hover:scale-105 duration-500"
                   alt="images/webDesign.png"
                 />
-              </div>
             <div className="p-4">
               <h1 className="text-lg md:text-xl font-semibold font-sans py-2">
-                Designing
+                Design With Figma
               </h1>
               <p>
                 Create visually appealing designs with modern layouts,
@@ -449,7 +456,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <button
+        <button onClick={projectsShowPopup}
           className="bg-cyan-100 border border-cyan-500 px-8 mt-10 py-2 w-60 h-10 rounded-full font-semibold font-sans group
                     flex gap-4 place-content-center place-items-center hover:bg-cyan-200"
         >
@@ -459,9 +466,10 @@ export default function Home() {
             className="group-hover:translate-x-2 duration-300"
           />
         </button>
+        </div>
       </section>
       {/* what Clients says  */}
-      <section className="px-8 md:px-25 mt-20 md:mt-24 lg:mt-30">
+      <section className="px-3 md:px-25 mt-20 md:mt-24 lg:mt-30">
         {/* <button
           className="bg-cyan-100 border-2 border-cyan-300/70 px-5 py-2 text-xs
                     md:text-sm opacity-80 rounded-full font-bold text-center"
@@ -472,7 +480,7 @@ export default function Home() {
         <ReviewSection />
       </section>
       {/* get in touch */}
-      <section className="px-14 md:px-30 my-24">
+      <section className="px-3 md:px-30 my-24">
         <div className="grid grid-cols-1 md:grid-cols-2 rounded-xl">
           {/* content tex  */}
           <div className="flex flex-col place-content-center place-items-center md:rounded-l-2xl bg-cyan-600">

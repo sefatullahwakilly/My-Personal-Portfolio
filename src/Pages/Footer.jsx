@@ -180,7 +180,7 @@ export default function Footer(){
             <ul className="space-y-4 text-sm text-slate-400">
               <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">
                 <SiGmail size={21} className="text-cyan-400 shrink-0" />
-                Contact@wakillysefatullah.com
+                wakillysefatullah@gmail.com
               </li>
 
               <li className="flex items-center gap-3 group hover:text-cyan-400 transition-all">

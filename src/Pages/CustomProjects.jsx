@@ -9,7 +9,7 @@ export default function CustomProjects(){
                 <div className=" grid grid-cols-1 space-y-5 lg:grid-cols-2 xl:grid-cols-3  place-content-center place-items-center">
 
                     <div className=" w-[360px] h-auto hover:border-t-4 duration-300 rounded-xl shadow-xl hover:shadow-2xl duration-300 hover:-translate-y-2.5 space-y-4 p-5 overflow-hidden">
-                        <img src="/images/webDesignAsProject.png"
+                        <img src="/images/FigmaDesign.png"
                         className="w-full h-auto md:h-[200px] hover:scale-110 hover:rounded-2xl duration-500"
                         alt="" />
                         <h1 className="text-xl md:text-2xl font-bold font-sans">Design</h1>
@@ -61,8 +61,3 @@ export default function CustomProjects(){
         </section>
     )
 }
-
-
-
-
-

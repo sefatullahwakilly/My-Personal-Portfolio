@@ -2,11 +2,11 @@
 import { useState, useEffect } from "react";
 
 const images = [
+  "/images/removedbg.png",
   "/images/present.jpg",
   "/images/third.jpg",
   "/images/mewithteacher.jpg",
-  "/images/webCourse.jpg",
-  "/images/allTefl.jpg",
+  "/images/webCourse1.jpg",
 ];
 
 export default function HeroImageSlider() {
@@ -23,12 +23,12 @@ export default function HeroImageSlider() {
   }, []);
 
   return (
-    <div className=" relative w-full lg:w-[600px] shrink-0 mx-auto ">
+    <div className=" relative w-full xl:w-[560px] shrink-0 mx-auto ">
 
       {/* Large Image Container */}
       <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[650px]
                       overflow-hidden rounded-[28px]
-                      border-[6px] border-cyan-100 shadow-2xl">
+                      border-[6px] border-teal-800 shadow-2xl">
 
         {images.map((image, index) => (
           <img

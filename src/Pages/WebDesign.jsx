@@ -34,7 +34,7 @@ export default function WebDesign() {
         <ResponsiveNavbar />
         {/* hero section  */}
         <div
-          className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full px-14 md:px-20 lg:px-30
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full px-4 md:px-20 lg:px-30
         "
         >
           <div>
@@ -86,10 +86,11 @@ export default function WebDesign() {
           </div>
           <div className="place-content-center place-items-center mt-4">
             <img
-              src="/images/herodesing.png"
-              className="rounded-xl w-[360px] h-[360px] md:w-[600px] md:h-[520px] hover:shadow-xl duration-700"
+              src="/images/FigmaDesign.png"
+              className="rounded-xl w-[360px] h-[360px] md:w-[600px] md:h-[400px] hover:scale-125 hover:shadow-xl duration-700"
               alt="asdfsd"
             />
+            {/* <video src="images/FigmaDesign.mp4" controls></video> */}
           </div>
         </div>
       </section>
