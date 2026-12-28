@@ -101,11 +101,11 @@ export default function Home() {
           <div className="flex place-content-center w-full my-6 lg:my-0 xl:max-w-[550px] mx-auto min-w-[300px]">
             <HeroImageSlider/>
           </div>
-          <div className="relative -top-10/12 left-5/12 animate-pulse place-items-center place-content-center w-40 h-40 rounded-full outline-blue-200/50 outline-2">
+          {/* <div className="relative -top-10/12 left-5/12 animate-pulse place-items-center place-content-center w-40 h-40 rounded-full outline-blue-200/50 outline-2">
             <div className="absolute top-9 animate-spin place-items-center place-content-center w-30 h-30 rounded-full outline-blue-200/50 outline-2">
               <div className="absolute top-9 place-items-center place-content-center w-20 h-20 rounded-full outline-blue-200 outline-2"></div>
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
       {/* balkh University  */}
