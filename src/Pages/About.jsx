@@ -101,13 +101,15 @@ export default function About() {
               </Link>
             </div>
           </div>
-          <div className=" overflow-hidden">
-            <img
-              src="public/images/present.jpg"
-              className="w-[540px] h-[530px] rounded-3xl  group-hover:scale-125 duration-1000"
-              alt="image reference is invalid"
-            />
-          </div>
+
+        <div className="overflow-hidden">
+          <img
+            src="/images/present.jpg"
+            className="w-[540px] h-[530px] rounded-3xl group-hover:scale-125 duration-1000"
+            alt="About me"
+          />
+        </div>
+
         </div>
         {/* Languages and tools i use  */}
         <div className="items-center content-center px-8 md:px-32 mt-72 md:mt-30 ">
