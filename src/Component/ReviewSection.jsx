@@ -1,18 +1,21 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getReviews } from "../utils/reviews";
 import { ExternalLink } from "lucide-react";
 import { FaPen } from "react-icons/fa";
 
+
 // Individual Review Card
 function ReviewCard({ review }) {
     const commentRef = useRef(null);
+
     const [expanded, setExpanded] = useState(false);
     const [needsExpansion, setNeedsExpansion] = useState(false);
 
     useEffect(() => {
         const element = commentRef.current;
+
         if (!element) return;
 
         const checkOverflow = () => {
@@ -24,17 +27,28 @@ function ReviewCard({ review }) {
         checkOverflow();
 
         const observer = new ResizeObserver(checkOverflow);
+
         observer.observe(element);
 
         return () => observer.disconnect();
-    }, [review.comment]);
+
+    }, [review.comment, expanded]);
 
     const date = new Date(review.createdAt);
 
-    const formattedDate = date.toLocaleDateString("en-US", {
-        month: "long",
-        year: "numeric",
-    });
+    const formattedDate = Number.isNaN(date.getTime())
+        ? ""
+        : date.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+        });
+
+    const reviewerName = review.name || "Anonymous";
+    const comment = review.comment || "";
+    const rating = Math.min(
+        5,
+        Math.max(0, Number(review.rating) || 0)
+    );
 
     return (
         <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200 hover:shadow-lg">
@@ -44,21 +58,21 @@ function ReviewCard({ review }) {
 
                 {/* Avatar */}
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-teal-600 text-xl font-bold uppercase text-white">
-                    {review.name.charAt(0)}
+                    {reviewerName.charAt(0)}
                 </div>
 
                 <div className="min-w-0 flex-1">
 
                     <h3 className="truncate text-base font-bold text-slate-900">
-                        {review.name}
+                        {reviewerName}
                     </h3>
 
                     <div className="mt-1 flex flex-wrap items-center gap-x-2">
 
                         <span className="text-base tracking-tight text-amber-400">
-                            {"★".repeat(review.rating)}
+                            {"★".repeat(rating)}
                             <span className="text-slate-200">
-                                {"★".repeat(5 - review.rating)}
+                                {"★".repeat(5 - rating)}
                             </span>
                         </span>
 
@@ -67,8 +81,11 @@ function ReviewCard({ review }) {
                         </span>
 
                     </div>
+
                 </div>
+
             </div>
+
 
             {/* Comment */}
             <div className="mt-4">
@@ -79,18 +96,20 @@ function ReviewCard({ review }) {
                         expanded ? "" : "line-clamp-3"
                     }`}
                 >
-                    {review.comment}
+                    {comment}
                 </p>
 
                 {/* More Button */}
                 {needsExpansion && (
+
                     <button
                         type="button"
-                        onClick={() => setExpanded(!expanded)}
+                        onClick={() => setExpanded((previous) => !previous)}
                         className="mt-3 text-sm font-semibold text-teal-600 transition hover:text-cyan-700 hover:underline"
                     >
                         {expanded ? "Show Less ↑" : "More"}
                     </button>
+
                 )}
 
             </div>
@@ -106,36 +125,64 @@ export default function ReviewSection() {
     const navigate = useNavigate();
 
     const [reviews, setReviews] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [loadError, setLoadError] = useState("");
+
 
     // Load reviews from Supabase
+    const loadReviews = useCallback(async () => {
+
+        try {
+            setIsLoading(true);
+            setLoadError("");
+
+            const data = await getReviews();
+
+            setReviews(data);
+
+        } catch (error) {
+
+            console.error("Failed to load reviews:", error);
+
+            setLoadError(
+                error?.message ||
+                "Unable to load reviews. Please try again."
+            );
+
+        } finally {
+            setIsLoading(false);
+        }
+
+    }, []);
+
+
+    // Initial loading + listen for review updates
     useEffect(() => {
-        let isMounted = true;
-
-        const loadReviews = async () => {
-            try {
-                const data = await getReviews();
-
-                if (isMounted) {
-                    setReviews(data);
-                }
-            } catch (error) {
-                console.error("Failed to load reviews:", error);
-
-                if (isMounted) {
-                    setReviews([]);
-                }
-            }
-        };
 
         loadReviews();
 
-        return () => {
-            isMounted = false;
+        const handleReviewsUpdated = () => {
+            loadReviews();
         };
-    }, []);
+
+        window.addEventListener(
+            "reviews:updated",
+            handleReviewsUpdated
+        );
+
+        return () => {
+            window.removeEventListener(
+                "reviews:updated",
+                handleReviewsUpdated
+            );
+        };
+
+    }, [loadReviews]);
+
 
     // Latest 6 reviews
     const latestReviews = reviews.slice(0, 6);
+
 
     // Average rating
     const averageRating = reviews.length
@@ -147,7 +194,9 @@ export default function ReviewSection() {
         ).toFixed(1)
         : "0.0";
 
+
     const filledStars = Math.round(Number(averageRating));
+
 
     return (
         <section className="bg-white px-5 py-14 md:px-10 lg:px-16">
@@ -185,23 +234,27 @@ export default function ReviewSection() {
 
                     </div>
 
+
                     {/* Right Side Buttons */}
                     <div className="flex flex-wrap items-center gap-3">
 
                         <button
+                            type="button"
                             onClick={() => navigate("/all-reviews")}
-                            className="flex gap-2 group rounded-full items-center border border-teal-500 px-6 py-3 font-semibold text-teal-700 transition duration-300 hover:bg-teal-50"
+                            className="group flex items-center gap-2 rounded-full border border-teal-500 px-6 py-3 font-semibold text-teal-700 transition duration-300 hover:bg-teal-50"
                         >
                             See All Reviews
+
                             <ExternalLink
-                                className="group-hover:-translate-y-1 group-hover:translate-x-1 duration-300"
+                                className="duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                                 size={16}
                             />
                         </button>
 
                         <button
+                            type="button"
                             onClick={() => navigate("/write-review")}
-                            className="flex gap-2 group rounded-full bg-gradient-to-r from-cyan-500 to-teal-600 px-6 py-3 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                            className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-teal-600 px-6 py-3 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                         >
                             Write a Review
                             <FaPen size={18} />
@@ -212,9 +265,45 @@ export default function ReviewSection() {
                 </div>
 
 
-                {/* Review Cards */}
-                {latestReviews.length > 0 ? (
+                {/* Loading State */}
+                {isLoading ? (
 
+                    <div className="rounded-xl border border-slate-200 py-16 text-center">
+
+                        <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-slate-200 border-t-teal-600" />
+
+                        <p className="mt-4 text-sm text-slate-500">
+                            Loading reviews...
+                        </p>
+
+                    </div>
+
+                ) : loadError ? (
+
+                    /* Error State */
+                    <div className="rounded-xl border border-red-200 bg-red-50 py-12 text-center">
+
+                        <h3 className="text-xl font-semibold text-red-700">
+                            Unable to Load Reviews
+                        </h3>
+
+                        <p className="mx-auto mt-2 max-w-lg px-4 text-sm text-red-600">
+                            {loadError}
+                        </p>
+
+                        <button
+                            type="button"
+                            onClick={loadReviews}
+                            className="mt-5 rounded-full bg-teal-600 px-6 py-3 font-semibold text-white transition hover:bg-teal-700"
+                        >
+                            Try Again
+                        </button>
+
+                    </div>
+
+                ) : latestReviews.length > 0 ? (
+
+                    /* Review Cards */
                     <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
                         {latestReviews.map((review) => (
@@ -230,6 +319,7 @@ export default function ReviewSection() {
 
                 ) : (
 
+                    /* Empty State */
                     <div className="rounded-xl border border-dashed border-slate-300 py-16 text-center">
 
                         <h3 className="text-xl font-semibold text-slate-700">
@@ -241,6 +331,7 @@ export default function ReviewSection() {
                         </p>
 
                         <button
+                            type="button"
                             onClick={() => navigate("/write-review")}
                             className="mt-5 rounded-full bg-teal-600 px-6 py-3 font-semibold text-white hover:bg-teal-700"
                         >
@@ -252,6 +343,7 @@ export default function ReviewSection() {
                 )}
 
             </div>
+
         </section>
     );
 }

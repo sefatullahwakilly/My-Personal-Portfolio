@@ -11,34 +11,46 @@ export default function RightReviewModal() {
     const [name, setName] = useState("");
     const [rating, setRating] = useState(5);
     const [comment, setComment] = useState("");
+
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    // Existing submission functionality
-    const handleSubmit = (e) => {
+    // Submit review
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!name.trim() || !comment.trim()) {
-            setError("Please fill in your name and comment.");
-            return;
-        }
+        if (isSubmitting) return;
 
-        if (rating < 1 || rating > 5) {
-            setError("Please select a valid rating.");
-            return;
-        }
-
-        addReview({
-            name: name.trim(),
-            rating,
-            comment: comment.trim(),
-        });
-
-        setName("");
-        setRating(5);
-        setComment("");
         setError("");
-        setSuccess(true);
+
+        try {
+            setIsSubmitting(true);
+
+            await addReview({
+                name,
+                rating,
+                comment,
+            });
+
+            // Clear form after successful submission
+            setName("");
+            setRating(5);
+            setComment("");
+
+            setSuccess(true);
+
+        } catch (err) {
+            console.error("Review submission failed:", err);
+
+            setError(
+                err?.message ||
+                "Unable to submit your review. Please try again."
+            );
+
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -52,8 +64,8 @@ export default function RightReviewModal() {
                     {/* LEFT PANEL */}
                     <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-cyan-600 via-teal-600 to-teal-800 p-8 text-white sm:p-12">
 
-                        {/* Decorative circles */}
                         <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/10" />
+
                         <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full border border-white/10" />
 
                         <div className="relative z-10">
@@ -80,6 +92,7 @@ export default function RightReviewModal() {
                             <div className="mt-10 flex items-center gap-3">
 
                                 <div className="flex -space-x-2">
+
                                     <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-teal-600 bg-white text-sm font-bold text-teal-700">
                                         F
                                     </div>
@@ -91,6 +104,7 @@ export default function RightReviewModal() {
                                     <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-teal-600 bg-teal-200 text-sm font-bold text-teal-800">
                                         ✦
                                     </div>
+
                                 </div>
 
                                 <p className="text-sm text-cyan-50">
@@ -98,15 +112,19 @@ export default function RightReviewModal() {
                                 </p>
 
                             </div>
+
                         </div>
 
                         <div className="relative z-10 mt-14 border-t border-white/20 pt-6">
+
                             <p className="font-semibold">
                                 Thank you for your time!
                             </p>
+
                             <p className="mt-1 text-sm text-cyan-100">
                                 Your support motivates me to do better.
                             </p>
+
                         </div>
 
                     </section>
@@ -118,7 +136,7 @@ export default function RightReviewModal() {
                         {!success ? (
 
                             <>
-                                {/* Form Heading */}
+                                {/* FORM HEADING */}
                                 <div className="mb-8">
 
                                     <span className="text-sm font-semibold uppercase tracking-widest text-teal-600">
@@ -142,7 +160,7 @@ export default function RightReviewModal() {
                                     className="space-y-6"
                                 >
 
-                                    {/* Name */}
+                                    {/* NAME */}
                                     <div>
 
                                         <label className="mb-2 block text-sm font-semibold text-slate-700">
@@ -152,16 +170,20 @@ export default function RightReviewModal() {
                                         <input
                                             type="text"
                                             value={name}
-                                            onChange={(e) => setName(e.target.value)}
+                                            onChange={(e) =>
+                                                setName(e.target.value)
+                                            }
                                             placeholder="Enter your full name"
                                             maxLength={60}
-                                            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3.5 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                                            disabled={isSubmitting}
+                                            required
+                                            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3.5 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
                                         />
 
                                     </div>
 
 
-                                    {/* Rating */}
+                                    {/* RATING */}
                                     <div>
 
                                         <label className="mb-3 block text-sm font-semibold text-slate-700">
@@ -175,10 +197,11 @@ export default function RightReviewModal() {
                                                 <button
                                                     key={star}
                                                     type="button"
+                                                    disabled={isSubmitting}
                                                     onClick={() => setRating(star)}
                                                     aria-label={`Rate ${star} out of 5 stars`}
                                                     aria-pressed={rating === star}
-                                                    className={`text-4xl transition duration-200 hover:scale-110 ${
+                                                    className={`text-4xl transition duration-200 hover:scale-110 disabled:cursor-not-allowed ${
                                                         star <= rating
                                                             ? "text-amber-400"
                                                             : "text-slate-200 hover:text-amber-300"
@@ -198,7 +221,7 @@ export default function RightReviewModal() {
                                     </div>
 
 
-                                    {/* Comment */}
+                                    {/* COMMENT */}
                                     <div>
 
                                         <div className="mb-2 flex items-center justify-between">
@@ -215,11 +238,15 @@ export default function RightReviewModal() {
 
                                         <textarea
                                             value={comment}
-                                            onChange={(e) => setComment(e.target.value)}
+                                            onChange={(e) =>
+                                                setComment(e.target.value)
+                                            }
                                             placeholder="Tell me about your experience..."
                                             rows={6}
                                             maxLength={1000}
-                                            className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-4 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                                            disabled={isSubmitting}
+                                            required
+                                            className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-4 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
                                         />
 
                                         <p className="mt-2 text-right text-xs text-slate-400">
@@ -229,28 +256,39 @@ export default function RightReviewModal() {
                                     </div>
 
 
-                                    {/* Error */}
+                                    {/* ERROR */}
                                     {error && (
+
                                         <div
                                             role="alert"
                                             className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600"
                                         >
                                             {error}
                                         </div>
+
                                     )}
 
 
-                                    {/* Submit */}
+                                    {/* SUBMIT BUTTON */}
                                     <button
                                         type="submit"
-                                        className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 px-6 py-4 font-bold text-white shadow-lg shadow-teal-600/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-600/25"
+                                        disabled={isSubmitting}
+                                        className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 px-6 py-4 font-bold text-white shadow-lg shadow-teal-600/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-600/25 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                                     >
-                                        Submit Your Review
 
-                                        <span className="transition-transform duration-300 group-hover:translate-x-1">
-                                            →
-                                        </span>
+                                        {isSubmitting
+                                            ? "Submitting..."
+                                            : "Submit Your Review"
+                                        }
+
+                                        {!isSubmitting && (
+                                            <span className="transition-transform duration-300 group-hover:translate-x-1">
+                                                →
+                                            </span>
+                                        )}
+
                                     </button>
+
 
                                     <p className="text-center text-xs leading-5 text-slate-400">
                                         Thank you for sharing your thoughts
@@ -258,6 +296,7 @@ export default function RightReviewModal() {
                                     </p>
 
                                 </form>
+
                             </>
 
                         ) : (
@@ -278,12 +317,13 @@ export default function RightReviewModal() {
                                 </h2>
 
                                 <p className="mt-4 max-w-sm leading-7 text-slate-500">
-                                    Your review has been saved successfully.
-                                    I really appreciate you taking the time
-                                    to share your experience.
+                                    Your review has been submitted successfully.
+                                    It will appear publicly after approval.
+                                    Thank you for sharing your experience!
                                 </p>
 
                                 <button
+                                    type="button"
                                     onClick={() => navigate(-1)}
                                     className="mt-8 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 px-8 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
                                 >
@@ -291,7 +331,11 @@ export default function RightReviewModal() {
                                 </button>
 
                                 <button
-                                    onClick={() => setSuccess(false)}
+                                    type="button"
+                                    onClick={() => {
+                                        setSuccess(false);
+                                        setError("");
+                                    }}
                                     className="mt-4 text-sm font-semibold text-teal-600 hover:underline"
                                 >
                                     Write Another Review
@@ -304,8 +348,10 @@ export default function RightReviewModal() {
                     </section>
 
                 </div>
+
             </main>
-            <Footer/>
+
+            <Footer />
         </>
     );
 }

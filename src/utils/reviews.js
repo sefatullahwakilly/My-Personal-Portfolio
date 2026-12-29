@@ -1,55 +1,97 @@
+
 import { supabase } from "./supabase";
 
-// Get approved reviews from Supabase
+// Get all publicly approved reviews
 export async function getReviews() {
-  const { data, error } = await supabase
-    .from("reviews")
-    .select("*")
-    .eq("status", "approved")
-    .order("created_at", { ascending: false });
+    const { data, error } = await supabase
+        .from("reviews")
+        .select("*")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
 
-  if (error) {
-    console.error("Error loading reviews:", error);
-    throw error;
-  }
+    if (error) {
+        console.error("Error loading reviews:", error);
+        throw error;
+    }
 
-  // Convert database field names to the format used by your React components
-  return data.map((review) => ({
-    id: review.id,
-    name: review.name,
-    rating: review.rating,
-    comment: review.comment,
-    createdAt: review.created_at,
-  }));
+    return (data || []).map((review) => ({
+        id: review.id,
+        name: review.name,
+        rating: Number(review.rating),
+        comment: review.comment,
+        createdAt: review.created_at,
+    }));
 }
 
-// Submit a new review (it will be pending approval)
+
+// Submit a new review
 export async function addReview(reviewData) {
-  const { data, error } = await supabase
-    .from("reviews")
-    .insert([
-      {
-        name: reviewData.name.trim(),
-        rating: Number(reviewData.rating),
-        comment: reviewData.comment.trim(),
-      },
-    ])
-    .select()
-    .maybeSingle();
+    const name = reviewData.name?.trim();
+    const comment = reviewData.comment?.trim();
+    const rating = Number(reviewData.rating);
 
-  if (error) {
-    console.error("Error submitting review:", error);
-    throw error;
-  }
+    // Validate name
+    if (!name) {
+        throw new Error("Please enter your name.");
+    }
 
-  return data;
+    if (name.length > 60) {
+        throw new Error("Your name cannot exceed 60 characters.");
+    }
+
+    // Validate comment
+    if (!comment) {
+        throw new Error("Please write your review.");
+    }
+
+    if (comment.length > 1000) {
+        throw new Error("Your review cannot exceed 1000 characters.");
+    }
+
+    // Validate rating
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        throw new Error("Rating must be between 1 and 5.");
+    }
+
+    const { error } = await supabase
+        .from("reviews")
+        .insert([
+            {
+                name,
+                rating,
+                comment,
+                status: "pending",
+            },
+        ]);
+
+    if (error) {
+        console.error("Error submitting review:", error);
+        throw error;
+    }
+
+    // Notify any mounted review components
+    // that a new review has been submitted.
+    if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("reviews:updated"));
+    }
+
+    return { success: true };
 }
 
-// Admin editing and deletion will be implemented after secure owner login.
+
+// Update review
+// Keep unavailable until secure owner authentication exists.
 export async function updateReview() {
-  throw new Error("Review management requires owner authentication.");
+    throw new Error(
+        "Review management requires owner authentication."
+    );
 }
 
+
+// Delete review
+// Keep unavailable until secure owner authentication exists.
 export async function deleteReview() {
-  throw new Error("Review management requires owner authentication.");
+    throw new Error(
+        "Review management requires owner authentication."
+    );
 }
