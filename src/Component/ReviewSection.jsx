@@ -10,6 +10,7 @@ function ReviewCard({ review }) {
     const commentRef = useRef(null);
     const [expanded, setExpanded] = useState(false);
     const [needsExpansion, setNeedsExpansion] = useState(false);
+
     useEffect(() => {
         const element = commentRef.current;
         if (!element) return;
@@ -19,9 +20,12 @@ function ReviewCard({ review }) {
                 element.scrollHeight > element.clientHeight + 2
             );
         };
+
         checkOverflow();
+
         const observer = new ResizeObserver(checkOverflow);
         observer.observe(element);
+
         return () => observer.disconnect();
     }, [review.comment]);
 
@@ -103,9 +107,31 @@ export default function ReviewSection() {
 
     const [reviews, setReviews] = useState([]);
 
-    // Load reviews
+    // Load reviews from Supabase
     useEffect(() => {
-        setReviews(getReviews());
+        let isMounted = true;
+
+        const loadReviews = async () => {
+            try {
+                const data = await getReviews();
+
+                if (isMounted) {
+                    setReviews(data);
+                }
+            } catch (error) {
+                console.error("Failed to load reviews:", error);
+
+                if (isMounted) {
+                    setReviews([]);
+                }
+            }
+        };
+
+        loadReviews();
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     // Latest 6 reviews
@@ -137,6 +163,7 @@ export default function ReviewSection() {
                         <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
                             What Clients Say
                         </h2>
+
                         <div className="mt-3 flex flex-wrap items-center gap-3">
 
                             <span className="text-3xl font-bold text-slate-900">
@@ -166,7 +193,10 @@ export default function ReviewSection() {
                             className="flex gap-2 group rounded-full items-center border border-teal-500 px-6 py-3 font-semibold text-teal-700 transition duration-300 hover:bg-teal-50"
                         >
                             See All Reviews
-                            <ExternalLink className="group-hover:-translate-y-1 group-hover:translate-x-1 duration-300" size={16}/>
+                            <ExternalLink
+                                className="group-hover:-translate-y-1 group-hover:translate-x-1 duration-300"
+                                size={16}
+                            />
                         </button>
 
                         <button
@@ -174,7 +204,7 @@ export default function ReviewSection() {
                             className="flex gap-2 group rounded-full bg-gradient-to-r from-cyan-500 to-teal-600 px-6 py-3 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                         >
                             Write a Review
-                            <FaPen size={18} className=""/>
+                            <FaPen size={18} />
                         </button>
 
                     </div>
@@ -193,9 +223,13 @@ export default function ReviewSection() {
                                 key={review.id}
                                 review={review}
                             />
+
                         ))}
+
                     </div>
+
                 ) : (
+
                     <div className="rounded-xl border border-dashed border-slate-300 py-16 text-center">
 
                         <h3 className="text-xl font-semibold text-slate-700">
@@ -210,10 +244,13 @@ export default function ReviewSection() {
                             onClick={() => navigate("/write-review")}
                             className="mt-5 rounded-full bg-teal-600 px-6 py-3 font-semibold text-white hover:bg-teal-700"
                         >
-                        Write the First Review
+                            Write the First Review
                         </button>
+
                     </div>
+
                 )}
+
             </div>
         </section>
     );
